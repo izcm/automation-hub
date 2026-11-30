@@ -216,14 +216,21 @@ export function EuInspectionDashboard({
         tabs={["Overview"]}
       />
 
-      <section className={cn(`${panel} gap-3`)} data-testid="overview-card">
+      <section
+        className={cn(`${panel} gap-3`)}
+        aria-labelledby="inspections-overview-heading"
+        data-testid="overview-card"
+      >
         <div
           className="
             flex flex-col gap-3 items-center
             md:flex-row md:justify-between
           "
         >
-          <h2 className="font-medium inline-flex items-center gap-3 tracking-wide px-2">
+          <h2
+            id="inspections-overview-heading"
+            className="font-medium inline-flex items-center gap-3 tracking-wide px-2"
+          >
             <span className="inline-flex items-center justify-center rounded-md bg-accent/10 p-1.5 text-accent">
               <Calendar size={18} />
             </span>
