@@ -1,5 +1,4 @@
 import type { EuInspectionRow } from "../types";
-import { getDaysUntil } from "@a2zb/lib";
 
 import { aggregateBy } from "@/lib/analytics/aggregate";
 import type { EmployeeInspectionRow } from "../ui/dashboard/tables/ResponsibleEmployeesTable";
@@ -303,20 +302,16 @@ function emptyTimeBucketEntry(timeBucket: string) {
   };
 }
 
-export function aggregateByTimeBucket(
-  rows: EuInspectionRow[],
-  today: Date = new Date(),
-) {
+export function aggregateByTimeBucket(rows: EuInspectionRow[], start: string) {
   const aggregated = aggregateBy(
     rows,
 
     // getKey – time bucket
-    (row) => getTimeBucket(getDaysUntil(row.dueDate), today),
+    (row) => getTimeBucket(row.dueDate, start),
 
     // create – one counter per Status, so entry[state]++ below always has
     // somewhere to land
-    (row) =>
-      emptyTimeBucketEntry(getTimeBucket(getDaysUntil(row.dueDate), today)),
+    (row) => emptyTimeBucketEntry(getTimeBucket(row.dueDate, start)),
 
     // aggregate
     (entry, row) => {
@@ -326,7 +321,7 @@ export function aggregateByTimeBucket(
 
   // aggregateBy only creates an entry for a bucket that actually occurs —
   // fill in the rest as zero so every bucket always shows on the x-axis.
-  return getTimeBuckets(today).map(
+  return getTimeBuckets(start).map(
     (timeBucket) =>
       aggregated.find((entry) => entry.timeBucket === timeBucket) ??
       emptyTimeBucketEntry(timeBucket),

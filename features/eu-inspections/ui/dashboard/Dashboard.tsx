@@ -1,9 +1,7 @@
 import { useMemo } from "react";
 
-import { getDaysUntil } from "@a2zb/lib";
-
 import { cn } from "@/lib/cn";
-import { getTimeBucket } from "@/lib/time-bucket";
+import { parseDay } from "@/lib/time-bucket";
 
 import { Calendar, ClearFilters, GoTo } from "@/components/icons";
 import { ResourceHeader } from "@/components/workspace/resource-management";
@@ -25,6 +23,7 @@ import {
   type Status,
 } from "../../logic/status";
 import { EU_INSPECTION_PREDICATE_BUILDERS } from "../../logic/filters";
+import type { DateRange } from "../../logic/date-range";
 
 import {
   AssignmentsPanel,
@@ -38,10 +37,11 @@ import {
 const panel =
   "flex flex-col gap-1 border border-extra-faint rounded bg-raised p-2";
 
+const formatDate = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
 function formatDateRange(from: Date, to: Date): string {
-  const fmt = (d: Date) =>
-    d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  return `${fmt(from)} – ${fmt(to)}`;
+  return `${formatDate(from)} – ${formatDate(to)}`;
 }
 
 type Props = {
@@ -58,6 +58,8 @@ type Props = {
     buildPredicate: (id: string) => (item: EuInspectionRow) => boolean,
   ) => void;
   removeFilter: (filterId: string) => void;
+  dateRange: DateRange;
+  onDateRangeChange: (range: DateRange) => void;
   // filters/view live one level up (Workspace) so dashboard and
   // workspace list share one filter state instead of each parsing its own
   // copy from the URL — this just flips which one is shown.
@@ -70,6 +72,8 @@ export function EuInspectionDashboard({
   toggleFilterPredicate,
   toggleOthers,
   removeFilter,
+  dateRange,
+  onDateRangeChange,
   onViewList,
 }: Props) {
   // apply filters on every dimension
@@ -106,12 +110,13 @@ export function EuInspectionDashboard({
   );
 
   // time bucket and bar chart stuff
-  const allTimeBucketEntries = aggregateByTimeBucket(items);
+  const allTimeBucketEntries = aggregateByTimeBucket(items, dateRange.from);
   const filteredTimeBucketRows = aggregateByTimeBucket(
     applyFilters(
       items,
       filters.filter((filter) => filter.id !== "timeBucket"),
     ),
+    dateRange.from,
   );
 
   const selectedTimeBuckets = filters
@@ -188,7 +193,7 @@ export function EuInspectionDashboard({
 
   const clearFilterSection = (
     <div className="flex items-center gap-3 text-accent">
-      <span>{filters.length} filters active</span>
+      <span className="whitespace-nowrap">{filters.length} filters active</span>
       <div className="vertical-line h-4 self-center" />
       <button
         disabled={filters.length === 0}
@@ -199,7 +204,7 @@ export function EuInspectionDashboard({
             ),
           )
         }
-        className="flex items-center gap-1.5 btn btn-menu px-2"
+        className="flex items-center gap-1.5 btn btn-menu px-2 whitespace-nowrap"
       >
         <ClearFilters size={14} />
         Clear all
@@ -221,44 +226,83 @@ export function EuInspectionDashboard({
         aria-labelledby="inspections-overview-heading"
         data-testid="overview-card"
       >
-        <div
-          className="
-            flex flex-col gap-3 items-center
-            md:flex-row md:justify-between
-          "
-        >
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <h2
             id="inspections-overview-heading"
-            className="font-medium inline-flex items-center gap-3 tracking-wide px-2"
+            className="order-1 mr-auto font-medium inline-flex items-center gap-3 tracking-wide px-2 sm:whitespace-nowrap"
           >
             <span className="inline-flex items-center justify-center rounded-md bg-accent/10 p-1.5 text-accent">
               <Calendar size={18} />
             </span>
-            EU Inspections dues next 6 weeks
+            EU Inspections due{" "}
+            {dateRange.to
+              ? formatDateRange(parseDay(dateRange.from), parseDay(dateRange.to))
+              : `from ${formatDate(parseDay(dateRange.from))}`}
           </h2>
 
+          {/* below xl: own full-width row under title + Drill; xl+: between them */}
           <div
             className="
-            flex flex-col-reverse items-center text-sm
-            md:flex-row gap-3 md:items-center md:self-end
+              order-3 basis-full flex flex-wrap items-center justify-between gap-3 px-2 text-sm
+              xl:order-2 xl:basis-auto xl:px-0
             "
           >
-            <div>{clearFilterSection}</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                type="date"
+                aria-label="Start date"
+                className="date-input"
+                value={dateRange.from}
+                max={dateRange.to ?? undefined}
+                onChange={(e) =>
+                  e.target.value &&
+                  onDateRangeChange({ ...dateRange, from: e.target.value })
+                }
+              />
+              –
+              <input
+                type="date"
+                aria-label="End date"
+                className="date-input"
+                value={dateRange.to ?? ""}
+                min={dateRange.from}
+                onChange={(e) =>
+                  // clearing the end date means no end
+                  onDateRangeChange({
+                    ...dateRange,
+                    to: e.target.value || null,
+                  })
+                }
+              />
+              <button
+                type="button"
+                className={cn(
+                  "btn btn-menu px-2 whitespace-nowrap",
+                  dateRange.to === null ? "text-accent" : "text-subtle",
+                )}
+                onClick={() => onDateRangeChange({ ...dateRange, to: null })}
+              >
+                No end
+              </button>
+            </div>
 
-            <button
-              type="button"
-              className="
-                  flex justify-between
-                  btn text-fg btn-secondary rounded-lg
-                "
-              onClick={onViewList}
-            >
-              Drill to workspace
-              <span aria-hidden="true">
-                <GoTo size={14} />
-              </span>
-            </button>
+            {clearFilterSection}
           </div>
+
+          <button
+            type="button"
+            className="
+              order-2 xl:order-3
+              flex items-center gap-2 whitespace-nowrap
+              btn text-fg btn-secondary rounded-lg
+            "
+            onClick={onViewList}
+          >
+            Drill to workspace
+            <span aria-hidden="true">
+              <GoTo size={14} />
+            </span>
+          </button>
         </div>
 
         <EuInspectionsKPIs
@@ -277,10 +321,11 @@ export function EuInspectionDashboard({
             selectedStatuses={selectedStatuses}
             selectedTimeBuckets={selectedTimeBuckets}
             onCategoryClick={(bucket) =>
-              toggleFilterPredicate("timeBucket", bucket, (inspection) => {
-                const id = getTimeBucket(getDaysUntil(inspection.dueDate));
-                return id === bucket;
-              })
+              toggleFilterPredicate(
+                "timeBucket",
+                bucket,
+                EU_INSPECTION_PREDICATE_BUILDERS.timeBucket!(bucket),
+              )
             }
             onLegendClick={(status) => {
               const isAdding = !selectedStatuses.includes(status as Status);

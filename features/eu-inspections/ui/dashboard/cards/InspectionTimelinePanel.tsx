@@ -1,3 +1,4 @@
+import { formatTimeBucket } from "@/lib/time-bucket";
 import { PanelHeader } from "@/components/molecules";
 import {
   Legend,
@@ -51,6 +52,7 @@ export function InspectionTimelinePanel({
         rows={rows}
         filteredRows={filteredRows}
         dataKey="timeBucket"
+        formatCategory={formatTimeBucket}
         series={series}
         selectedSeriesKeys={selectedStatuses}
         selectedCategories={selectedTimeBuckets}

@@ -5,8 +5,7 @@ import {
 
 import { EuInspectionRow } from "../types";
 import { getInspectionStatus } from "./status";
-import { getTimeBucket } from "@/lib/time-bucket";
-import { getDaysUntil } from "@a2zb/lib";
+import { isInTimeBucket } from "@/lib/time-bucket";
 
 // the only key this feature currently recognizes. Add a new entry here
 // (e.g. "employee") to support another drill-down filter — buildFilters
@@ -19,7 +18,7 @@ export const EU_INSPECTION_PREDICATE_BUILDERS: PredicateBuilders<EuInspectionRow
     responsible: (value) => (inspection) =>
       inspection.vehicle.maintenanceResponsibleId === value,
     timeBucket: (value) => (inspection) =>
-      getTimeBucket(getDaysUntil(inspection.dueDate)) === value,
+      isInTimeBucket(inspection.dueDate, value),
     // "unassigned" is a sentinel id (see aggregateByAssignment) for
     // vehicles with no assignmentId — not a real assignments row.
     assignment: (value) => (inspection) =>

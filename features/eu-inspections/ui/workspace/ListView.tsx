@@ -10,6 +10,7 @@ import {
   type SetStateAction,
 } from "react";
 import { toast } from "sonner";
+import { useSearchParams } from "next/navigation";
 
 import { Spinner, useRegexValidatedInput } from "@a2zb/react";
 
@@ -47,6 +48,7 @@ import {
   markEuInspectionsStatus,
 } from "../../server-actions/mutate";
 import { EU_INSPECTION_PREDICATE_BUILDERS } from "../../logic/filters";
+import { defaultDateRange } from "../../logic/date-range";
 import { FilterBar } from "@/components/filtering";
 import { buildFilterRegistry } from "./filter-registry";
 
@@ -264,7 +266,15 @@ export function ListView({
     searchbarRef.current?.focus();
   }, []);
 
-  const filterRegistry = buildFilterRegistry(employees, assignments);
+  // weeks for the dropdown start where the dashboard's do — Workspace keeps
+  // `from` in the URL
+  const timeBucketStart =
+    useSearchParams().get("from") ?? defaultDateRange().from;
+  const filterRegistry = buildFilterRegistry(
+    employees,
+    assignments,
+    timeBucketStart,
+  );
 
   // filters as they were when the list view was opened — not the live
   // `filters` prop, which can change while the user is in here (adding a

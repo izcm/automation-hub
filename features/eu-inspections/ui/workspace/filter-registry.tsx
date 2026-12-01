@@ -4,7 +4,7 @@ import { capitalize } from "@a2zb/lib";
 
 import { Employee, Assignment } from "@/types";
 import { InitialsBadge } from "@/components/molecules";
-import { getTimeBuckets } from "@/lib/time-bucket";
+import { formatTimeBucket, getTimeBuckets } from "@/lib/time-bucket";
 import { Calendar, Contract, Inspection, User } from "@/components/icons";
 
 import {
@@ -18,6 +18,7 @@ import { ResourceFilterRegistry } from "@/components/filtering";
 export function buildFilterRegistry(
   employees: Employee[],
   assignments: Assignment[],
+  timeBucketStart: string,
 ): ResourceFilterRegistry {
   return {
     status: {
@@ -62,8 +63,11 @@ export function buildFilterRegistry(
     timeBucket: {
       searchable: false,
       icon: <Calendar />,
-      options: getTimeBuckets().map((bucket) => ({ id: bucket, label: bucket })),
-      renderLabel: (predicateId: string) => capitalize(predicateId),
+      options: getTimeBuckets(timeBucketStart).map((bucket) => ({
+        id: bucket,
+        label: formatTimeBucket(bucket),
+      })),
+      renderLabel: (predicateId: string) => formatTimeBucket(predicateId),
     },
     assignment: {
       searchable: true,

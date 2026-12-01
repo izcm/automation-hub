@@ -75,16 +75,20 @@ function ChartTooltip({
   active,
   payload,
   label,
+  formatLabel,
 }: {
   active?: boolean;
   payload?: { value: number; color: string; name: string }[];
   label?: string;
+  formatLabel?: (value: string) => string;
 }) {
   if (!active || !payload?.length) return null;
 
   return (
     <div className="rounded border border-faint bg-raised px-2 py-1 text-sm">
-      <span className="text-subtle">{label}</span>
+      <span className="text-subtle">
+        {label && formatLabel ? formatLabel(label) : label}
+      </span>
       {payload.map((entry) => (
         <div key={entry.name} className="flex items-center gap-1.5">
           <span
@@ -107,6 +111,7 @@ export function InteractiveBarChart<T>({
   selectedCategories = [],
   selectedSeriesKeys = [],
   onCategoryClick,
+  formatCategory,
   legend,
 }: {
   rows: T[];
@@ -116,6 +121,9 @@ export function InteractiveBarChart<T>({
   selectedCategories?: string[];
   selectedSeriesKeys?: Series<T>["key"][];
   onCategoryClick?: (value: string) => void;
+  // display text for a category value (axis tick + tooltip); the raw value
+  // is still what selection/clicks use
+  formatCategory?: (value: string) => string;
   // render prop instead of a hardcoded <BarChartLegend>: relevantKeys is
   // derived once below (same computation the bars use for opacity) and
   // handed back here, so the caller controls placement/markup but never
@@ -173,7 +181,7 @@ export function InteractiveBarChart<T>({
                 style={{ cursor: "pointer" }}
                 onClick={() => onCategoryClick?.(payload.value)}
               >
-                {payload.value}
+                {formatCategory ? formatCategory(payload.value) : payload.value}
               </text>
             )}
           />
@@ -185,7 +193,7 @@ export function InteractiveBarChart<T>({
           />
           <Tooltip
             cursor={{ fill: "var(--accent)", opacity: 0.06 }}
-            content={<ChartTooltip />}
+            content={<ChartTooltip formatLabel={formatCategory} />}
           />
           {relevantSeries.map((serie, i, all) => (
             <Bar

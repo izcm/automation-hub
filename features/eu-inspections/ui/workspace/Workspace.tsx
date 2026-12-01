@@ -15,6 +15,8 @@ import { EuInspectionDashboard } from "../dashboard/Dashboard";
 import { ListView } from "./ListView";
 
 import { buildFilters } from "../../logic/filters";
+import { type DateRange, isDefaultDateRange } from "../../logic/date-range";
+import { getEuInspections } from "../../server-actions/queries";
 
 type View = "dashboard" | "list";
 
@@ -24,6 +26,7 @@ type Props = {
   employees: Employee[];
   assignments: Assignment[];
   initialView: View;
+  initialDateRange: DateRange;
 
   errors?: string[];
 
@@ -42,6 +45,7 @@ export function Workspace({
   employees,
   assignments,
   initialView,
+  initialDateRange,
   errors,
   isDemo,
   alternativeReceiver,
@@ -64,15 +68,30 @@ export function Workspace({
 
   const [view, setView] = useState<View>(initialView);
 
-  // keep the URL in sync with filters + view (only when not the default),
-  // so either can still be bookmarked/reloaded. Every predicate id in
-  // `filters` is already a real, stable id (the dashboard expands "others"
-  // into real ids at click time, so no synthetic id ever lands here) — no
-  // translation needed before writing to the URL.
-  const filterObj = toUrlFilterObj(filters);
-  const query = toQueryParams(
-    view === "list" ? { ...filterObj, view } : filterObj,
-  ).toString();
+  const [dateRange, setDateRange] = useState(initialDateRange);
+
+  async function changeDateRange(next: DateRange) {
+    // the bars move with the start date, so a selected bar no longer exists
+    if (next.from !== dateRange.from) removeFilter("timeBucket");
+    setDateRange(next);
+    const result = await getEuInspections({
+      dueDate: { gte: next.from, lte: next.to ?? undefined },
+    });
+    if (result.ok) setInspections(result.data);
+  }
+
+  // keep the URL in sync with filters + date range + view (only when not
+  // the default), so either can still be bookmarked/reloaded. Every
+  // predicate id in `filters` is already a real, stable id (the dashboard
+  // expands "others" into real ids at click time, so no synthetic id ever
+  // lands here) — no translation needed before writing to the URL.
+  const query = toQueryParams({
+    ...toUrlFilterObj(filters),
+    ...(isDefaultDateRange(dateRange)
+      ? {}
+      : { from: dateRange.from, to: dateRange.to ?? "none" }),
+    ...(view === "list" ? { view } : {}),
+  }).toString();
 
   useEffect(() => {
     window.history.replaceState(
@@ -113,6 +132,8 @@ export function Workspace({
         toggleFilterPredicate={toggleFilterPredicate}
         toggleOthers={toggleOthers}
         removeFilter={removeFilter}
+        dateRange={dateRange}
+        onDateRangeChange={changeDateRange}
         onViewList={() => setView("list")}
       />
     </div>

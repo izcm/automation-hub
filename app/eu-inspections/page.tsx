@@ -2,6 +2,10 @@ import { IS_DEMO } from "@/server/config/app";
 
 import { Workspace } from "@/features/eu-inspections/ui/workspace/Workspace";
 import { getEuInspections } from "@/features/eu-inspections/server-actions/queries";
+import {
+  defaultDateRange,
+  type DateRange,
+} from "@/features/eu-inspections/logic/date-range";
 
 import {
   getEmailStorage,
@@ -14,6 +18,8 @@ export default async function EuInspectionsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const NON_FILTER_KEYS = ["view", "from", "to"];
+
   const params = await searchParams;
 
   const initialView = params.view === "list" ? "list" : "dashboard";
@@ -22,21 +28,25 @@ export default async function EuInspectionsPage({
     Object.entries(params)
       .filter(
         (entry): entry is [string, string | string[]] =>
-          entry[0] !== "view" && entry[1] !== undefined,
+          !NON_FILTER_KEYS.includes(entry[0]) && entry[1] !== undefined,
       )
       .map(([key, value]) => [key, Array.isArray(value) ? value : [value]]),
   );
 
-  const today = new Date();
-  const sixWeeksOut = new Date(today);
-  sixWeeksOut.setDate(today.getDate() + 6 * 7);
+  const defaults = defaultDateRange();
+  const dateRange: DateRange = {
+    from: typeof params.from === "string" ? params.from : defaults.from,
+    to:
+      params.to === "none"
+        ? null
+        : typeof params.to === "string"
+          ? params.to
+          : defaults.to,
+  };
 
   // default sort is on eu date + desc
   const inspectionsResult = await getEuInspections({
-    dueDate: {
-      gte: today.toISOString().slice(0, 10),
-      lte: sixWeeksOut.toISOString().slice(0, 10),
-    },
+    dueDate: { gte: dateRange.from, lte: dateRange.to ?? undefined },
   });
 
   // for editing maintenance responsible
@@ -61,6 +71,7 @@ export default async function EuInspectionsPage({
       allInspections={inspectionsResult.ok ? inspectionsResult.data : []}
       rawFilters={rawFilters}
       initialView={initialView}
+      initialDateRange={dateRange}
       employees={employeesResult.ok ? employeesResult.data : []}
       assignments={assignmentsResult.ok ? assignmentsResult.data : []}
       errors={errors}
