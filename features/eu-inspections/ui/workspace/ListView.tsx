@@ -12,7 +12,7 @@ import {
 import { toast } from "sonner";
 import { useSearchParams } from "next/navigation";
 
-import { Spinner, useRegexValidatedInput } from "@a2zb/react";
+import { Spinner } from "@a2zb/react";
 
 import { cn } from "@/lib/cn";
 import { confirmWith, rejectWith, warningWith } from "@/lib/toast";
@@ -54,12 +54,12 @@ import { buildFilterRegistry } from "./filter-registry";
 
 // lenient: 2 letters + 4-5 digits, space optional/anywhere — normalize strips
 // all whitespace and re-inserts the single space the API expects
-const SEARCH_PLATE_NUMBER_PATTERN = /^[A-Z]{2} \d{4,5}$/;
+// const SEARCH_PLATE_NUMBER_PATTERN = /^[A-Z]{2} \d{4,5}$/;
 
-function normalizeSearchPlateNumber(input: string): string {
-  const stripped = input.replace(/\s+/g, "").toUpperCase();
-  return `${stripped.slice(0, 2)} ${stripped.slice(2)}`;
-}
+// function normalizeSearchPlateNumber(input: string): string {
+//   const stripped = input.replace(/\s+/g, "").toUpperCase();
+//   return `${stripped.slice(0, 2)} ${stripped.slice(2)}`;
+// }
 
 type Props = {
   // owned by Workspace, not local — dashboard and list both need to see

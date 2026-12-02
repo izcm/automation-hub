@@ -3,7 +3,6 @@ import { useMemo } from "react";
 import { DateRangePicker } from "@a2zb/react";
 
 import { cn } from "@/lib/cn";
-import { parseDay } from "@/lib/time-bucket";
 
 import { Calendar, ClearFilters, GoTo } from "@/components/icons";
 import { ResourceHeader } from "@/components/workspace/resource-management";
@@ -42,13 +41,6 @@ import {
 
 const panel =
   "flex flex-col gap-1 border border-extra-faint rounded bg-raised p-2";
-
-const formatDate = (d: Date) =>
-  d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-
-function formatDateRange(from: Date, to: Date): string {
-  return `${formatDate(from)} – ${formatDate(to)}`;
-}
 
 type Props = {
   items: EuInspectionRow[];
@@ -241,49 +233,45 @@ export function EuInspectionDashboard({
         data-testid="overview-card"
       >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-          <h2
-            id="inspections-overview-heading"
-            className="order-1 mr-auto font-medium inline-flex items-center gap-3 tracking-wide px-2 sm:whitespace-nowrap"
-          >
-            <span className="inline-flex items-center justify-center rounded-md bg-accent/10 p-1.5 text-accent">
-              <Calendar size={18} />
-            </span>
-            EU Inspections due{" "}
-            {dateRange.to
-              ? formatDateRange(parseDay(dateRange.from), parseDay(dateRange.to))
-              : `from ${formatDate(parseDay(dateRange.from))}`}
-          </h2>
-
-          {/* below xl: own full-width row under title + Drill; xl+: between them */}
-          <div
-            className="
-              order-3 basis-full flex flex-wrap items-center justify-between gap-3 px-2 text-sm
-              xl:order-2 xl:basis-auto xl:px-0
-            "
-          >
+          <div className="mr-auto flex flex-wrap items-center gap-x-2 gap-y-2 px-2 font-medium tracking-wide">
+            <h2
+              id="inspections-overview-heading"
+              className="inline-flex items-center gap-3 whitespace-nowrap"
+            >
+              <span className="inline-flex items-center justify-center rounded-md bg-accent/10 p-1.5 text-accent">
+                <Calendar size={18} />
+              </span>
+              EU Inspections
+            </h2>
+            {/* "due From 01.01.2027" reads oddly, so only with an end date */}
+            {dateRange.to && <span>due</span>}
             <DateRangePicker
               value={dateRange}
               onChange={onDateRangeChange}
+              className="ml-2"
               allowOpenEnd
             />
-
-            {clearFilterSection}
           </div>
 
-          <button
-            type="button"
-            className="
-              order-2 xl:order-3
-              flex items-center gap-2 whitespace-nowrap
-              btn text-fg btn-secondary rounded-lg
-            "
-            onClick={onViewList}
-          >
-            Drill to workspace
-            <span aria-hidden="true">
-              <GoTo size={14} />
-            </span>
-          </button>
+          {/* ml-auto keeps it right-aligned when it wraps under the title */}
+          <div className="ml-auto flex flex-wrap items-center gap-3 text-sm">
+            {clearFilterSection}
+
+            <button
+              type="button"
+              className="
+                flex items-center gap-2 whitespace-nowrap
+                btn text-fg btn-secondary rounded-lg
+                min-h-0 py-1.5 text-sm
+              "
+              onClick={onViewList}
+            >
+              Drill to workspace
+              <span aria-hidden="true">
+                <GoTo size={14} />
+              </span>
+            </button>
+          </div>
         </div>
 
         <EuInspectionsKPIs

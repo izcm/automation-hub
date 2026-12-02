@@ -23,7 +23,7 @@
     "@a2zb/lib": "0.100.0-reset",
     "@a2zb/next": "0.100.0-reset",
     "@a2zb/node": "0.100.0-reset",
-    "@a2zb/react": "0.100.6-reset",
+    "@a2zb/react": "0.100.7-reset",
     "@a2zb/styles": "0.100.0-reset",
     "@a2zb/types": "0.100.0-reset",
     "@tanstack/react-query": "^5.101.4",
