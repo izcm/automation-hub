@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 
+import { DateRangePicker } from "@a2zb/react";
+
 import { cn } from "@/lib/cn";
 import { parseDay } from "@/lib/time-bucket";
 
@@ -23,7 +25,11 @@ import {
   type Status,
 } from "../../logic/status";
 import { EU_INSPECTION_PREDICATE_BUILDERS } from "../../logic/filters";
-import type { DateRange } from "../../logic/date-range";
+import {
+  defaultDateRange,
+  isDefaultDateRange,
+  type DateRange,
+} from "../../logic/date-range";
 
 import {
   AssignmentsPanel,
@@ -191,19 +197,27 @@ export function EuInspectionDashboard({
     />
   );
 
+  // the date span isn't in `filters` (it decides what's fetched), but a
+  // non-default one still counts as active and is reset by "Clear all"
+  const dateRangeActive = !isDefaultDateRange(dateRange);
+  const activeFilterCount = filters.length + (dateRangeActive ? 1 : 0);
+
   const clearFilterSection = (
     <div className="flex items-center gap-3 text-accent">
-      <span className="whitespace-nowrap">{filters.length} filters active</span>
+      <span className="whitespace-nowrap">
+        {activeFilterCount} filters active
+      </span>
       <div className="vertical-line h-4 self-center" />
       <button
-        disabled={filters.length === 0}
-        onClick={() =>
+        disabled={activeFilterCount === 0}
+        onClick={() => {
           filters.forEach((filter) =>
             filter.predicates.forEach((p) =>
               toggleFilterPredicate(filter.id, p.id, p.predicate),
             ),
-          )
-        }
+          );
+          if (dateRangeActive) onDateRangeChange(defaultDateRange());
+        }}
         className="flex items-center gap-1.5 btn btn-menu px-2 whitespace-nowrap"
       >
         <ClearFilters size={14} />
@@ -247,44 +261,11 @@ export function EuInspectionDashboard({
               xl:order-2 xl:basis-auto xl:px-0
             "
           >
-            <div className="flex flex-wrap items-center gap-2">
-              <input
-                type="date"
-                aria-label="Start date"
-                className="date-input"
-                value={dateRange.from}
-                max={dateRange.to ?? undefined}
-                onChange={(e) =>
-                  e.target.value &&
-                  onDateRangeChange({ ...dateRange, from: e.target.value })
-                }
-              />
-              –
-              <input
-                type="date"
-                aria-label="End date"
-                className="date-input"
-                value={dateRange.to ?? ""}
-                min={dateRange.from}
-                onChange={(e) =>
-                  // clearing the end date means no end
-                  onDateRangeChange({
-                    ...dateRange,
-                    to: e.target.value || null,
-                  })
-                }
-              />
-              <button
-                type="button"
-                className={cn(
-                  "btn btn-menu px-2 whitespace-nowrap",
-                  dateRange.to === null ? "text-accent" : "text-subtle",
-                )}
-                onClick={() => onDateRangeChange({ ...dateRange, to: null })}
-              >
-                No end
-              </button>
-            </div>
+            <DateRangePicker
+              value={dateRange}
+              onChange={onDateRangeChange}
+              allowOpenEnd
+            />
 
             {clearFilterSection}
           </div>
