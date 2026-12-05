@@ -1,5 +1,4 @@
-import { IconBtn } from "@a2zb/react";
-import { cn } from "@/lib/cn";
+import { IconBtn, cn } from "@a2zb/react";
 
 import { OpenWorkspaceOverlay } from "@/components/icons";
 import type { Vehicle } from "@/types/vehicle";

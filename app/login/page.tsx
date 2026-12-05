@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 
 import { HubbenLogo } from "@/components/atoms";
 import { LoginForm, type OIDCProvider } from "@/components/organisms";

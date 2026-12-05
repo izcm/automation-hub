@@ -1,4 +1,4 @@
-import { readEnvOrThrow } from "./env";
+import { readEnvOrThrow } from "@a2zb/node";
 
 // gates demo-only auth backdoors (see features/auth/login-with-demo-credentials.ts
 // and the saveDemoUserEmail call in app/api/auth/oidc/callback/route.ts) —

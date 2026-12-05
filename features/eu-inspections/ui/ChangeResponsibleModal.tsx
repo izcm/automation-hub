@@ -2,8 +2,7 @@
 
 import { Dispatch, SetStateAction, useState } from "react";
 
-import { confirmWith, rejectWith, warningWith } from "@/lib/toast";
-import { cn } from "@/lib/cn";
+import { confirmWith, rejectWith, warningWith, cn } from "@a2zb/react";
 import { FocusDropdown, InitialsBadge } from "@/components/molecules";
 import { AppModal } from "@/features/core/ui/AppModal";
 

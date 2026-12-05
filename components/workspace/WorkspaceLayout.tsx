@@ -2,7 +2,7 @@
 
 import { Children, ReactNode } from "react";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 
 // Panel width cap — never a width on the list itself. Near-full on small screens.
 // apply 85% width when viewport is MAX tailwind `sm`

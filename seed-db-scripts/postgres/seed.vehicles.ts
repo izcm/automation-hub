@@ -3,7 +3,7 @@ import { db } from "@server/db/postgres/pool";
 import { vehiclesTable } from "@server/db/postgres/vehicles/schema";
 import { employeesTable } from "@server/db/postgres/employees/schema";
 import { assignmentsTable } from "@server/db/postgres/assignments/schema";
-import { generateId } from "@/server/shared/id";
+import { generateId } from "@a2zb/node";
 
 // the small set of assignments this fleet is split across — a vehicle now
 // carries at most one, so these are seeded here rather than as their own

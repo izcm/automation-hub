@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import type { Notification } from "@/types/notification";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 
 import { Mail, Confirm, Cancel } from "@components/icons";
 import { IconBadge } from "@/components/molecules";

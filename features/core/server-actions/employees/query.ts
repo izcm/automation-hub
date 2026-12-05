@@ -1,7 +1,7 @@
 "use server";
 
 import { readCount, readPage } from "@/server/di";
-import { safeAction } from "@/lib/safe-action";
+import { safeAction } from "@a2zb/lib";
 
 export async function getEmployees() {
   return safeAction(async () => {

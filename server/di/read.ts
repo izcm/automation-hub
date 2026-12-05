@@ -6,13 +6,16 @@ import { notificationRepo } from "../db/postgres/notifications/repo";
 import { euInspectionRepo } from "../db/postgres/eu-inspections/repo";
 
 // read functions
-import { makeReadKeyed } from "../read/read-keyed";
-import { makeReadPage } from "../read/read-page";
-import { makeReadCount } from "../read/read-count";
+import {
+  makeReadCount,
+  makeReadKeyed,
+  makeReadPage,
+  makeRelationalReadOne,
+  makeRelationalReadPage,
+} from "@a2zb/node";
 
 // read types
-import { Readers } from "../read/shared/types/reader";
-import * as relational from "../read/relational";
+import type { Readers, RelationalReaders } from "@a2zb/types";
 import { AppResources } from "@/lib/resources";
 
 // basic read operations that does not attach related resources
@@ -30,11 +33,11 @@ export const readCount = makeReadCount(readers);
 
 // repos that attach related resources to the requested resource
 // not every resource must or should implement a relational reader
-const relationalReaders: relational.Readers<
+const relationalReaders: RelationalReaders<
   Pick<AppResources, "euInspections">
 > = {
   euInspections: euInspectionRepo.relations,
 };
 
-export const readPageRelational = relational.makeReadPage(relationalReaders);
-export const readOneRelational = relational.makeReadOne(relationalReaders);
+export const readPageRelational = makeRelationalReadPage(relationalReaders);
+export const readOneRelational = makeRelationalReadOne(relationalReaders);

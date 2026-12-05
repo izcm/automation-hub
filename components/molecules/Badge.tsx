@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 
 type BadgeProps = {
   children: React.ReactNode;

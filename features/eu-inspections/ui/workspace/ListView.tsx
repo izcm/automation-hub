@@ -12,10 +12,8 @@ import {
 import { toast } from "sonner";
 import { useSearchParams } from "next/navigation";
 
-import { Spinner } from "@a2zb/react";
+import { Spinner, cn, confirmWith, rejectWith, warningWith } from "@a2zb/react";
 
-import { cn } from "@/lib/cn";
-import { confirmWith, rejectWith, warningWith } from "@/lib/toast";
 import { useLanguage } from "@/lib/contexts/LanguageContext";
 
 import { Employee, Assignment } from "@/types";
@@ -40,7 +38,7 @@ import { Row } from "./Row";
 import { SidePanel } from "./SidePanel";
 import { ChangeResponsibleModal } from "../ChangeResponsibleModal";
 import { useDemoInboxChoice } from "../../demo-behaviour/use-demo-inbox-choice";
-import { useNotifications } from "../../hooks/use-notifications";
+import { useNotifications } from "@a2zb/notifications/react";
 import { getInspectionStatus } from "../../logic/status";
 
 import {

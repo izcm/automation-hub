@@ -2,7 +2,7 @@
 
 import { type ComponentProps, type ReactElement, type ReactNode } from "react";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 
 type TableRow<T> = {
   id: string;

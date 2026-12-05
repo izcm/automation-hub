@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { sessionStore, oidcLogin } from "@/server/di/auth";
 import { IS_DEMO } from "@/server/config/app";
 
-import { setSessionCookie } from "@/lib/next/session-cookie";
+import { setSessionCookie } from "@a2zb/next/server";
 import { saveDemoUserEmail } from "@/demo/user-email-store";
 
 export async function GET(request: NextRequest) {

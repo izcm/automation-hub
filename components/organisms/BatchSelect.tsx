@@ -1,6 +1,5 @@
 import { ComponentProps, ReactNode, SetStateAction } from "react";
-import { Gallery } from "@a2zb/react";
-import { cn } from "@/lib/cn";
+import { Gallery, cn } from "@a2zb/react";
 
 // most actions are a single button — pass label/icon/onClick and BatchSelect
 // renders it. For anything shaped differently (e.g. a "Mark as ▾" dropdown),

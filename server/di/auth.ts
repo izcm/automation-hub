@@ -1,15 +1,16 @@
 // storage
 import { oidcStorageRepo } from "../db/postgres/auth/login-repo";
 
-// auth – login
-import { createOidcAuthRequest } from "../auth/oidc/create-auth-request";
-import { makeOidcLogin } from "../auth/oidc/core/oidc-login";
-import { handleOidcCallback } from "../auth/oidc/handle-callback";
+// auth – login + session
+import {
+  createOidcAuthRequest,
+  handleOidcCallback,
+  makeOidcLogin,
+  makeSessionStore,
+} from "@a2zb/node/auth";
+import { generateId } from "@a2zb/node";
 
-// auth – session
-import { makeSessionStore } from "../auth/sessions/session-store";
 import { authSessionRepo } from "../db/postgres/auth/session-repo";
-import { generateId } from "../shared/id";
 
 import { OIDC_REDIRECT_URI } from "../config/app";
 

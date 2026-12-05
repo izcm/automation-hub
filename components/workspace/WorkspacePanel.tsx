@@ -2,7 +2,7 @@
 
 import { ReactNode } from "react";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 import { Cancel } from "@/components/icons";
 
 type Props = {

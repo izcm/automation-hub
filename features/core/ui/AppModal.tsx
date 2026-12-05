@@ -4,9 +4,8 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useId } from "react";
 
-import { Modal } from "@a2zb/react";
+import { Modal, cn } from "@a2zb/react";
 
-import { cn } from "@/lib/cn";
 import { Cancel } from "@/components/icons";
 
 export type AppModalBtnProps = Omit<ComponentProps<"button">, "children">;

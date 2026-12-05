@@ -1,6 +1,10 @@
-import * as relational from "@/lib/relational/port";
-import { ByKey, Countable, Pageable } from "@a2zb/types";
-import { Updatable } from "@/lib/updatable";
+import {
+  ByKey,
+  Countable,
+  Pageable,
+  RelationalReadPort,
+  Updatable,
+} from "@a2zb/types";
 import { EuInspection } from "@/types/eu-inspection";
 
 // keyed by id, like employees/vehicles — (vehicleId, dueDate) is a unique
@@ -19,8 +23,8 @@ export interface EuInspectionPort
     id: string,
   ): Promise<{ id: string; didUpsert: boolean }>;
 
-  // namespaced rather than flattened — relational.ReadPort's findOne/findPage
+  // namespaced rather than flattened — RelationalReadPort's findOne/findPage
   // would otherwise collide (same names, different signatures) with
   // ByKey/Pageable above.
-  relations: relational.ReadPort<EuInspection>;
+  relations: RelationalReadPort<EuInspection>;
 }

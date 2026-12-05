@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-import { readEnvOrThrow } from "@server/config/env";
+import { readEnvOrThrow } from "@a2zb/node";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { appRelations } from "./relations";
 

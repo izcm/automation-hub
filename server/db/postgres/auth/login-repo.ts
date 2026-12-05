@@ -1,7 +1,4 @@
-import {
-  OidcLoginRequest,
-  OidcStoragePort,
-} from "@/server/auth/oidc/core/types";
+import { OidcLoginRequest, OidcStoragePort } from "@a2zb/types";
 import { db } from "../pool";
 import { ocidLoginRequests as table } from "./schema";
 import { eq } from "drizzle-orm";

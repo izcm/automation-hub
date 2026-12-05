@@ -9,7 +9,7 @@ import { Calendar, CalendarX, Confirm, Cancel, Clock } from "@components/icons";
 import { Badge, CopyableId, IconBadge } from "@/components/molecules";
 import { Eyebrow } from "@/components/atoms";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 import { Vehicle } from "@/types/vehicle";
 import type { Assignment } from "@/types";
 import { getDaysUntil } from "@a2zb/lib";

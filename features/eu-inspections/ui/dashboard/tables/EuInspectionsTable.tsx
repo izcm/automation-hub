@@ -3,7 +3,7 @@
 import { IconLink } from "@a2zb/next";
 import { getDaysUntil } from "@a2zb/lib";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 import { GoTo, Overdue } from "@/components/icons";
 import type { EuInspectionRow } from "../../../types";
 import {

@@ -1,6 +1,6 @@
 import type { EuInspectionRow } from "../types";
 
-import { aggregateBy } from "@/lib/analytics/aggregate";
+import { aggregateBy } from "@a2zb/lib";
 import type { EmployeeInspectionRow } from "../ui/dashboard/tables/ResponsibleEmployeesTable";
 
 import { applyFilters, type Filter } from "@/features/filtering/predicate";

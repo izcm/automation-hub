@@ -1,35 +1,16 @@
-// responsive-toaster.tsx
 "use client";
 
-import { Toaster } from "sonner";
-import { useEffect, useState } from "react";
+import { ResponsiveToaster as Toaster } from "@a2zb/react";
 
+// this app's toaster settings on top of @a2zb/react's ResponsiveToaster
 export function ResponsiveToaster() {
-  const [isSmallerScreen, setIsSmallerScreen] = useState(
-    () => window.matchMedia("(max-width: 1024px)").matches,
-  );
-
-  useEffect(() => {
-    // NEW object/reference HERE, but this line runs ONCE
-    // https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using*
-    const query = window.matchMedia("(max-width: 1024px)");
-
-    const update = () => setIsSmallerScreen(query.matches);
-
-    // Listener attached ONCE
-    query.addEventListener("change", update);
-
-    return () => query.removeEventListener("change", update);
-  }, []);
-
   return (
     <Toaster
-      // top-center
-      // position={isSmallerScreen ? "top-center" : "bottom-right"}
-      position={"top-center"}
+      position="top-center"
+      smallScreenPosition="top-center"
       closeButton
       richColors
-      // hotkey={["KeyK"]}
+      invert={false}
       toastOptions={{
         classNames: {
           toast: "rounded-xl shadow-[var(--panel-shadow)]",

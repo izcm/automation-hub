@@ -1,12 +1,10 @@
 "use client";
 
 import { ComponentProps, ReactNode, useState } from "react";
-import { Spinner, TextInput } from "@a2zb/react";
+import { Spinner, TextInput, cn, rejectWith } from "@a2zb/react";
 
-import { cn } from "@/lib/cn";
 import { Lock, Mail } from "@/components/icons";
 
-import { rejectWith } from "@/lib/toast";
 
 export type OIDCProvider = {
   label: ReactNode;

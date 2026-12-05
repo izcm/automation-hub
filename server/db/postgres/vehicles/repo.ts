@@ -1,10 +1,8 @@
 import { eq } from "drizzle-orm";
 
 import { VehiclePort } from "@/server/domain/vehicles/port";
-import { makeReadRepo } from "@server/db/postgres/core/read";
-import { makeEnsure } from "@server/db/postgres/core/ensure";
-import { makeUpdate } from "@server/db/postgres/core/update";
-import { nullsToUndefined } from "@server/db/postgres/shared/nulls-to-undefined";
+import { makeEnsure, makeReadRepo, makeUpdate } from "@a2zb/postgres";
+import { nullsToUndefined } from "@a2zb/lib";
 
 import { Vehicle } from "@/types/vehicle";
 

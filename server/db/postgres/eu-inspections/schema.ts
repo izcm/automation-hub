@@ -8,7 +8,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 import { euInspectionStatuses } from "@/types/eu-inspection";
-import { timestampColumns } from "../shared/schemas";
+import { timestampColumns } from "@a2zb/postgres";
 import { vehiclesTable } from "../vehicles/schema";
 
 export const euInspectionStatusEnum = pgEnum(

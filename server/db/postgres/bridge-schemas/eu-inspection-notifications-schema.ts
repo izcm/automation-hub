@@ -1,6 +1,6 @@
 import { pgTable, text } from "drizzle-orm/pg-core";
 
-import { timestampColumns } from "../shared/schemas";
+import { timestampColumns } from "@a2zb/postgres";
 import { euInspectionsTable } from "../eu-inspections/schema";
 import { notificationsTable } from "../notifications/schema";
 

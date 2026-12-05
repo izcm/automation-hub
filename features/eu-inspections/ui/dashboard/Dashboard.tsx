@@ -1,8 +1,7 @@
 import { useMemo } from "react";
 
-import { DateRangePicker } from "@a2zb/react";
+import { DateRangePicker, cn } from "@a2zb/react";
 
-import { cn } from "@/lib/cn";
 
 import { Calendar, ClearFilters, GoTo } from "@/components/icons";
 import { ResourceHeader } from "@/components/workspace/resource-management";

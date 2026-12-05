@@ -1,7 +1,6 @@
-import { IconBtn } from "@a2zb/react";
+import { IconBtn, cn } from "@a2zb/react";
 import { getDaysUntil } from "@a2zb/lib";
 
-import { cn } from "@lib/cn";
 
 import { CircleCheck, OpenWorkspaceOverlay, Plus } from "@components/icons";
 import { DateStamp, MediaLabel } from "@/components/molecules";

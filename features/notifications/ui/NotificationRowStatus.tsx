@@ -1,7 +1,6 @@
-import { Spinner } from "@a2zb/react";
+import { Spinner, cn } from "@a2zb/react";
 import { timeAgo } from "@a2zb/lib";
 
-import { cn } from "@/lib/cn";
 import type { Notification, NotificationStatus } from "@/types/notification";
 
 type Props = {

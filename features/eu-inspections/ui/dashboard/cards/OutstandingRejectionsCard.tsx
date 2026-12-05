@@ -1,4 +1,4 @@
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 import { Calendar } from "@/components/icons";
 import type { EuInspectionRow } from "../../../types";
 import { getInspectionStatus } from "../../../logic/status";

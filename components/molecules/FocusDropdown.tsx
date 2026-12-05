@@ -6,10 +6,13 @@ import {
   useRef,
   useState,
 } from "react";
-import { Gallery, TextInput } from "@a2zb/react";
-import { cn } from "@/lib/cn";
-import { useClickOutside } from "@/lib/hooks/use-click-outside";
-import { useFitToViewport } from "@/lib/hooks/use-fit-to-viewport";
+import {
+  Gallery,
+  TextInput,
+  cn,
+  useClickOutside,
+  useFitToViewport,
+} from "@a2zb/react";
 
 type BaseProps<T> = {
   options: T[];

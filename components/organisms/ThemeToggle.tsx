@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTheme } from "@a2zb/react";
+import { useTheme, cn } from "@a2zb/react";
 
-import { cn } from "@/lib/cn";
 
 import { DarkTheme, LightTheme } from "../icons";
 

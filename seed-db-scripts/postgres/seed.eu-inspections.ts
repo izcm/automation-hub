@@ -1,7 +1,7 @@
 import { db } from "@server/db/postgres/pool";
 import { vehiclesTable } from "@server/db/postgres/vehicles/schema";
 import { euInspectionsTable } from "@server/db/postgres/eu-inspections/schema";
-import { generateId } from "@/server/shared/id";
+import { generateId } from "@a2zb/node";
 import type { EuInspectionStatus } from "@/types/eu-inspection";
 
 // shift a "YYYY-MM-DD" string by N days (negative = past, for overdue rows)

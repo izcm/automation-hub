@@ -1,5 +1,4 @@
-import { ByKey, Countable, Pageable } from "@a2zb/types";
-import { Updatable } from "@/lib/updatable";
+import { ByKey, Countable, Pageable, Updatable } from "@a2zb/types";
 import { Vehicle } from "@/types/vehicle";
 
 export interface VehiclePort

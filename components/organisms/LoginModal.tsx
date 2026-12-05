@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 
 import { LoginForm, type LoginFormProps } from "./LoginForm";
 

@@ -1,14 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { readByKeys } from "@/server/di";
+import { notificationReads } from "@/server/di";
 
 export async function GET(request: NextRequest) {
   const ids = request.nextUrl.searchParams.getAll("id");
 
-  if (ids.length === 0) return NextResponse.json([]);
-
   try {
-    const notifications = await readByKeys("notifications", ids);
+    const notifications = await notificationReads.getNotificationsByIds(ids);
 
     return NextResponse.json(notifications);
   } catch (error) {

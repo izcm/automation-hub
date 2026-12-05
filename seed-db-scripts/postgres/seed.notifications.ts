@@ -6,7 +6,7 @@ import { vehiclesTable } from "@server/db/postgres/vehicles/schema";
 import { employeesTable } from "@server/db/postgres/employees/schema";
 import { notificationsTable } from "@server/db/postgres/notifications/schema";
 import { euInspectionNotificationsTable } from "@server/db/postgres/bridge-schemas/eu-inspection-notifications-schema";
-import { generateId } from "@/server/shared/id";
+import { generateId } from "@a2zb/node";
 
 async function seed() {
   // Need eu-inspections (linked to vehicles, which are linked to a

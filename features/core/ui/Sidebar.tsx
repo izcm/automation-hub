@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 import { postJsonOrThrow } from "@a2zb/lib";
 
-import { rejectWith } from "@/lib/toast";
+import { rejectWith } from "@a2zb/react";
 import { useLanguage } from "@/lib/contexts/LanguageContext";
 
 import {

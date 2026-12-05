@@ -2,9 +2,8 @@
 
 import { ReactNode, useRef, useState } from "react";
 
-import { Checkbox } from "@a2zb/react";
+import { Checkbox, cn } from "@a2zb/react";
 
-import { cn } from "@/lib/cn";
 import { Pagination } from "@/components/molecules";
 import { BatchAction, BatchSelect } from "@/components/organisms";
 

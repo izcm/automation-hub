@@ -1,7 +1,6 @@
 import { ComponentProps, ReactNode, useState } from "react";
 
-import { Gallery, TextInput } from "@a2zb/react";
-import { cn } from "@/lib/cn";
+import { Gallery, TextInput, cn } from "@a2zb/react";
 
 type Props<T> = {
   options: T[];

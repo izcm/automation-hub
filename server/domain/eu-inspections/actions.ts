@@ -1,6 +1,6 @@
 import type { NewNotification } from "@/types/notification";
 import type { Channel } from "@server/domain/notifications/messaging/types";
-import type { GenerateId } from "@server/shared/id";
+import type { GenerateId } from "@a2zb/node";
 import type { EuInspectionNotificationsPort } from "@server/db/postgres/bridge-schemas/eu-inspection-notifications-repo";
 import type { EuInspectionStatus } from "@/types/eu-inspection";
 

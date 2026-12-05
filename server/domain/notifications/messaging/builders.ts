@@ -4,8 +4,25 @@ import {
   MAX_ID_LENGTH,
   MAX_NOTIFICATIONS_PER_BATCH,
 } from "@/server/config/limits";
-import { euInspectionReminder } from "./templates";
-import { Builders, getContact } from "./message-builder";
+import type { Builders } from "@a2zb/notifications/server";
+import type { Employee } from "@/types/employee";
+import type { VehiclePort } from "@server/domain/vehicles/port";
+import type { EmployeePort } from "@server/domain/employees/port";
+
+import { euInspectionReminder, type MessageUseCase } from "./templates";
+import type { Channel } from "./types";
+
+// what the builders below can read
+export type Ports = {
+  vehicles: VehiclePort;
+  employees: EmployeePort;
+  // add ports here as builders need them
+};
+
+// how to reach an employee on each channel
+export const getContact: Record<Channel, (employee: Employee) => string> = {
+  email: (e) => e.email,
+};
 
 const EuInspectionReminderPayload = z.strictObject({
   vehicleIds: z
@@ -15,7 +32,7 @@ const EuInspectionReminderPayload = z.strictObject({
     .max(MAX_NOTIFICATIONS_PER_BATCH),
 });
 
-export const builders: Builders = {
+export const builders: Builders<Ports, MessageUseCase, Channel> = {
   "eu-inspection-reminder": async (
     { vehicles, employees },
     { payload, channel },

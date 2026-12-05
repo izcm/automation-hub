@@ -1,7 +1,4 @@
-import { getBearerToken } from "@a2zb/node";
-
-import { readEnvOrThrow } from "@server/config/env";
-import { BearerToken } from "@/server/auth/get-bearer-token";
+import { getBearerToken, readEnvOrThrow, type BearerToken } from "@a2zb/node";
 
 let cachedToken: BearerToken | undefined;
 

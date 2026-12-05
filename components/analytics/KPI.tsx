@@ -1,6 +1,6 @@
 import { ComponentType, ReactNode } from "react";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 
 // any icon component KPI can render, not just lucide's — all it needs is
 // the two props KPI actually passes down.

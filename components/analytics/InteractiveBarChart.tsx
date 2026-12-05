@@ -11,7 +11,7 @@ import {
   YAxis,
   type DataKey,
 } from "recharts";
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 import { ReactNode } from "react";
 
 type Series<T> = {

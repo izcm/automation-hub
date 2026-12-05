@@ -2,10 +2,8 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Gallery } from "@a2zb/react";
+import { Gallery, cn, useClickOutside } from "@a2zb/react";
 
-import { cn } from "@/lib/cn";
-import { useClickOutside } from "@/lib/hooks/use-click-outside";
 import { Cancel, LogOut, Menu } from "@/components/icons";
 import type { NavItem } from "./Navbar";
 

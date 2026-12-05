@@ -1,7 +1,6 @@
 import { ComponentProps, ReactNode, useState } from "react";
 
-import { TextInput } from "@a2zb/react";
-import { cn } from "@/lib/cn";
+import { TextInput, cn } from "@a2zb/react";
 
 import { Popover } from "./FocusDropdown";
 import { SearchableGallery } from "./SearchableGallery";

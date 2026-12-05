@@ -13,14 +13,17 @@ import { euInspectionNotificationsRepo } from "../db/postgres/bridge-schemas/eu-
 
 // actions
 import { makeVehicleActions } from "../domain/vehicles/actions";
-import { makeNotificationActions } from "../domain/notifications/actions";
 import { makeEuInspectionActions } from "../domain/eu-inspections/actions";
-import { makeMessageBuilder } from "../domain/notifications/messaging/message-builder";
 import { builders } from "../domain/notifications/messaging/builders";
+import {
+  makeMessageBuilder,
+  makeNotificationActions,
+  makeNotificationReads,
+} from "@a2zb/notifications/server";
 import type { Channel } from "../domain/notifications/messaging/types";
 
 // shared
-import { generateId } from "../shared/id";
+import { generateId } from "@a2zb/node";
 
 export const vehicleActions = makeVehicleActions({
   vehicles: vehicleRepo,
@@ -33,8 +36,12 @@ export const notificationActions = makeNotificationActions({
   notifications: notificationRepo,
   later: after,
   generateId,
-  sendEmail,
+  senders: { email: sendEmail },
+  // demo-only: stored instead of the real recipient when an override email is used
+  demoPlaceholderTo: "hidden@demo_user.com",
 });
+
+export const notificationReads = makeNotificationReads(notificationRepo);
 
 export const messageBuilder = makeMessageBuilder(
   { vehicles: vehicleRepo, employees: employeeRepo },

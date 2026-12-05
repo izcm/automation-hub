@@ -6,7 +6,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const notification = await readByKey("notification", id);
+  const notification = await readByKey("notifications", id);
 
   if (!notification) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });

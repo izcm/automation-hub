@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { db } from "@server/db/postgres/pool";
 import { employeesTable } from "@server/db/postgres/employees/schema";
-import { generateId } from "@/server/shared/id";
+import { generateId } from "@a2zb/node";
 
 // Set SEED_EMAIL_DOMAIN to override; defaults to the designated test domain.
 const domain = process.env.SEED_EMAIL_DOMAIN ?? "example.com";

@@ -1,7 +1,7 @@
 import type { Result } from "@a2zb/lib";
 
 import type { VehicleLookupFields } from "@server/external/vegvesen/lookup";
-import type { GenerateId } from "@server/shared/id";
+import type { GenerateId } from "@a2zb/node";
 import type { Vehicle } from "@/types/vehicle";
 
 import { VehiclePort } from "./port";

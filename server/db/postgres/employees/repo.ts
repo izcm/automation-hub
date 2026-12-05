@@ -2,8 +2,7 @@ import { eq } from "drizzle-orm";
 
 import { EmployeePort } from "@/server/domain/employees/port";
 import { Employee } from "@/types/employee";
-import { makeReadRepo } from "@server/db/postgres/core/read";
-import { makeEnsure } from "@server/db/postgres/core/ensure";
+import { makeEnsure, makeReadRepo } from "@a2zb/postgres";
 
 import { db } from "../pool";
 import { employeesTable } from "./schema";

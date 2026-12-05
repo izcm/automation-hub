@@ -1,7 +1,7 @@
 import { date, pgEnum, pgTable, text } from "drizzle-orm/pg-core";
 
 import { euInspectionAttemptStatuses } from "@/types/eu-inspection-attempt";
-import { timestampColumns } from "../shared/schemas";
+import { timestampColumns } from "@a2zb/postgres";
 import { euInspectionsTable } from "../eu-inspections/schema";
 
 export const euInspectionAttemptStatusEnum = pgEnum(

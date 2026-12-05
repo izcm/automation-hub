@@ -6,7 +6,7 @@ import {
   updateEuInspectionsStatus,
   EuInspectionUpdateStatusRequest,
 } from "@/server/boundry/eu-inspections";
-import { safeAction } from "@/lib/safe-action";
+import { safeAction } from "@a2zb/lib";
 
 export async function sendEuInspectionNotifications(
   euInspectionIds: string[],

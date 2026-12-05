@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { capitalize } from "@a2zb/lib";
-import { Checkbox } from "@a2zb/react";
+import { Checkbox, cn } from "@a2zb/react";
 
-import { cn } from "@/lib/cn";
 
 import { FilterGroup as FilterChip } from "./FilterGroup";
 import { Filter } from "@/features/filtering/predicate";

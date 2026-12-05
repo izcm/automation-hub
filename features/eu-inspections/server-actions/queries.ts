@@ -2,7 +2,7 @@
 
 import { getEuInspectionsPage } from "@/server/boundry/eu-inspections";
 import { readCount, readOneRelational } from "@/server/di";
-import { safeAction } from "@/lib/safe-action";
+import { safeAction } from "@a2zb/lib";
 
 import type { EuInspectionRow } from "../types";
 

@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { useRegexValidatedInput } from "@a2zb/react";
+import { useRegexValidatedInput, rejectWith } from "@a2zb/react";
 
-import { rejectWith } from "@lib/toast";
 import { PLATE_NUMBER_PATTERN, normalizePlateNumber } from "../plate-number";
 
 export function usePlateNumberLookup<Vehicle>() {

@@ -3,7 +3,7 @@ import { db } from "@server/db/postgres/pool";
 import { vehiclesTable } from "@server/db/postgres/vehicles/schema";
 import { euInspectionsTable } from "@server/db/postgres/eu-inspections/schema";
 import { euInspectionAttemptsTable } from "@server/db/postgres/bridge-schemas/eu-inspection-attempts-schema";
-import { generateId } from "@/server/shared/id";
+import { generateId } from "@a2zb/node";
 import type { EuInspectionAttemptStatus } from "@/types/eu-inspection-attempt";
 
 // leading up to dueDate — shift a "YYYY-MM-DD" string back by N days

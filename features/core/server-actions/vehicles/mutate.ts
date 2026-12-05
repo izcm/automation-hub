@@ -1,7 +1,7 @@
 "use server";
 
 import { updateVehicle } from "@/server/boundry/vehicles";
-import { safeAction } from "@/lib/safe-action";
+import { safeAction } from "@a2zb/lib";
 
 export async function updateMaintenanceResponsible(
   id: string,

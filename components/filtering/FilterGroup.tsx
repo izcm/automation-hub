@@ -2,9 +2,8 @@ import { ReactNode } from "react";
 import { Search } from "lucide-react";
 
 import { capitalize } from "@a2zb/lib";
-import { Checkbox } from "@a2zb/react";
+import { Checkbox, cn } from "@a2zb/react";
 
-import { cn } from "@/lib/cn";
 import { Cancel, ChevronDown } from "@/components/icons";
 
 import { Dropdown } from "@/components/molecules/Dropdown";

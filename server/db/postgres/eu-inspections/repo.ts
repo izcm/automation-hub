@@ -1,10 +1,8 @@
 import { and, eq } from "drizzle-orm";
 
 import { EuInspectionPort } from "@/server/domain/eu-inspections/port";
-import { makeReadRepo } from "@server/db/postgres/core/read";
-import * as relational from "@server/db/postgres/core/relational/read";
-import { makeEnsure } from "@server/db/postgres/core/ensure";
-import { makeUpdate } from "@server/db/postgres/core/update";
+import { makeEnsure, makeReadRepo, makeUpdate } from "@a2zb/postgres";
+import * as relational from "@a2zb/postgres/relational";
 
 import { db } from "../pool";
 import { euInspectionsTable } from "./schema";

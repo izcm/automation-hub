@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 
-import { AuthSession, AuthSessionPort } from "@/server/auth/sessions/types";
+import { AuthSession, AuthSessionPort } from "@a2zb/types";
 import { db } from "../pool";
 import { authSessions as table } from "./schema";
 

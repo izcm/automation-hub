@@ -1,4 +1,4 @@
-import { ResourceMap, ResourceName, ResourceType } from "@/lib/resource";
+import type { ResourceMap, ResourceName, ResourceType } from "@a2zb/types";
 
 // for every resource there can be several views
 // a view is referenced by its key and provides a transform function `Resource` => object

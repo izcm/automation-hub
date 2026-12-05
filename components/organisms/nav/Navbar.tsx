@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import Link from "next/link";
 
-import { cn } from "@/lib/cn";
+import { cn } from "@a2zb/react";
 
 import { LogOut } from "@/components/icons";
 import { ThemeToggleLabels } from "@/components/organisms";

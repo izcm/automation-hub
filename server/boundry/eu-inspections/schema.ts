@@ -1,7 +1,7 @@
 import * as z from "zod";
 
 import { channels } from "@/server/domain/notifications/messaging/types";
-import { coercedBoolean, pageQueryBase } from "../schemas/shared";
+import { coercedBoolean, pageQueryBase } from "@a2zb/zod";
 
 // `notifications` now points straight at real notification rows (through
 // the junction table under the hood) — no separate nested hop needed.

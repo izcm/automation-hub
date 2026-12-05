@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { postJsonOrThrow } from "@a2zb/lib";
-import { rejectWith } from "@lib/toast";
+import { rejectWith } from "@a2zb/react";
 
 export function useNotifyEuInspections() {
   return useMutation({

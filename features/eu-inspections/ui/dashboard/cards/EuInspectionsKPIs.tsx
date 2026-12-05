@@ -1,11 +1,10 @@
 import { ReactNode } from "react";
 
-import { cn } from "@/lib/cn";
-import { useFitToViewport } from "@/lib/hooks/use-fit-to-viewport";
+import { cn, useFitToViewport } from "@a2zb/react";
 import { Inspection, Info } from "@/components/icons";
 import type { EuInspectionRow } from "../../../types";
 
-import { countFieldValues } from "@/lib/analytics/count";
+import { countFieldValues } from "@a2zb/lib";
 import {
   getInspectionStatus,
   STATUS_COLOR,

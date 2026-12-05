@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 
 import { AssignmentPort } from "@/server/domain/assignments/port";
 import { Assignment } from "@/types/assignment";
-import { makeReadRepo } from "@server/db/postgres/core/read";
+import { makeReadRepo } from "@a2zb/postgres";
 
 import { db } from "../pool";
 import { assignmentsTable } from "./schema";
