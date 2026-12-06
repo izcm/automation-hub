@@ -19,7 +19,7 @@ import {
   makeMessageBuilder,
   makeNotificationActions,
   makeNotificationReads,
-} from "@a2zb/notifications/server";
+} from "@a2zb/features/notifications/server";
 import type { Channel } from "../domain/notifications/messaging/types";
 
 // shared

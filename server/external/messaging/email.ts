@@ -1,5 +1,5 @@
 import { makeEmailSender } from "@a2zb/node/email";
-import type { MessageRequest } from "@a2zb/notifications";
+import type { MessageRequest } from "@a2zb/features/notifications";
 import type { Channel } from "@/server/domain/notifications/messaging/types";
 
 function getEmailConfig() {

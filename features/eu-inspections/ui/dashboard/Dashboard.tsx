@@ -6,7 +6,7 @@ import { DateRangePicker, cn } from "@a2zb/react";
 import { Calendar, ClearFilters, GoTo } from "@/components/icons";
 import { ResourceHeader } from "@/components/workspace/resource-management";
 
-import { applyFilters, type Filter } from "@/features/filtering/predicate";
+import { applyFilters, type Filter } from "@a2zb/features/filtering";
 
 import { EuInspectionRow } from "../../types";
 

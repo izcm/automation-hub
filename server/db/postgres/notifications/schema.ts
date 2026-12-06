@@ -1,4 +1,4 @@
-import { makeNotificationsTable } from "@a2zb/notifications/postgres";
+import { makeNotificationsTable } from "@a2zb/features/notifications/postgres";
 import { channels } from "@/server/domain/notifications/messaging/types";
 
 // the enums are exported too, so drizzle-kit finds them

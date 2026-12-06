@@ -3,7 +3,7 @@ import type { EuInspectionRow } from "../types";
 import { aggregateBy } from "@a2zb/lib";
 import type { EmployeeInspectionRow } from "../ui/dashboard/tables/ResponsibleEmployeesTable";
 
-import { applyFilters, type Filter } from "@/features/filtering/predicate";
+import { applyFilters, type Filter } from "@a2zb/features/filtering";
 
 import { getInspectionStatus } from "./status";
 import { getTimeBucket, getTimeBuckets } from "@/lib/time-bucket";

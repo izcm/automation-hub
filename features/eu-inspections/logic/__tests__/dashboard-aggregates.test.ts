@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 
 import type { EuInspectionRow } from "../../types";
-import type { Filter } from "@/features/filtering/predicate";
+import type { Filter } from "@a2zb/features/filtering";
 
 import {
   aggregateByAssignment,

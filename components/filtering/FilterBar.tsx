@@ -4,7 +4,7 @@ import { Checkbox, cn } from "@a2zb/react";
 
 
 import { FilterGroup as FilterChip } from "./FilterGroup";
-import { Filter } from "@/features/filtering/predicate";
+import { Filter } from "@a2zb/features/filtering";
 
 import { ChevronRight, Funnel, Search } from "lucide-react";
 import { ReactNode } from "react";

@@ -4,7 +4,7 @@ import {
   MAX_ID_LENGTH,
   MAX_NOTIFICATIONS_PER_BATCH,
 } from "@/server/config/limits";
-import type { Builders } from "@a2zb/notifications/server";
+import type { Builders } from "@a2zb/features/notifications/server";
 import type { Employee } from "@/types/employee";
 import type { VehiclePort } from "@server/domain/vehicles/port";
 import type { EmployeePort } from "@server/domain/employees/port";

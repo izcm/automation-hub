@@ -30,7 +30,7 @@ import {
   EU_INSPECTIONS_LABELS,
 } from "@/features/eu-inspections";
 
-import { applyFilters, type Filter } from "@/features/filtering/predicate";
+import { applyFilters, type Filter } from "@a2zb/features/filtering";
 
 import { AppModal } from "@/features/core/ui/AppModal";
 
@@ -38,7 +38,7 @@ import { Row } from "./Row";
 import { SidePanel } from "./SidePanel";
 import { ChangeResponsibleModal } from "../ChangeResponsibleModal";
 import { useDemoInboxChoice } from "../../demo-behaviour/use-demo-inbox-choice";
-import { useNotifications } from "@a2zb/notifications/react";
+import { useNotifications } from "@a2zb/features/notifications/react";
 import { getInspectionStatus } from "../../logic/status";
 
 import {

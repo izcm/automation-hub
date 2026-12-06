@@ -2,11 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-import {
-  toQueryParams,
-  toUrlFilterObj,
-  useFilters,
-} from "@/features/filtering/predicate";
+import { toQueryParams, toUrlFilterObj } from "@a2zb/features/filtering";
+import { useFilters } from "@a2zb/features/filtering/react";
 
 import type { EuInspectionRow } from "../../types";
 import { Employee, Assignment } from "@/types";

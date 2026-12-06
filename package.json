@@ -21,8 +21,8 @@
   },
   "dependencies": {
     "@a2zb/lib": "0.100.1-reset",
+    "@a2zb/features": "0.100.0-reset",
     "@a2zb/next": "0.100.1-reset",
-    "@a2zb/notifications": "0.100.0-reset",
     "@a2zb/node": "0.100.1-reset",
     "@a2zb/postgres": "0.100.0-reset",
     "@a2zb/react": "0.100.8-reset",

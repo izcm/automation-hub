@@ -1,7 +1,7 @@
 import {
   buildFilters as buildFiltersGeneric,
   type PredicateBuilders,
-} from "@/features/filtering/predicate";
+} from "@a2zb/features/filtering";
 
 import { EuInspectionRow } from "../types";
 import { getInspectionStatus } from "./status";

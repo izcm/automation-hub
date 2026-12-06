@@ -1,4 +1,4 @@
-import { makeNotificationRepo } from "@a2zb/notifications/postgres";
+import { makeNotificationRepo } from "@a2zb/features/notifications/postgres";
 
 import { db } from "../pool";
 import { notificationsTable } from "./schema";
