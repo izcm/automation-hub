@@ -10,10 +10,6 @@
     box-shadow: 0 0 0 2px var(--accent);
   }
 
-  .inset-focus:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--accent);
-  }
-
   .subtle-focus:focus-visible {
     box-shadow: none;
     background: var(--elevated);

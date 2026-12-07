@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 
-import { cn } from "@a2zb/react";
-import { Table, th } from "@/components/analytics/Table";
+import { cn, Table, th } from "@a2zb/react";
 import type { AssignmentInspectionRow } from "../../../logic/dashboard-aggregates";
 
 type Props = {

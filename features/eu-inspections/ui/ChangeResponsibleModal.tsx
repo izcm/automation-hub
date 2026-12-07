@@ -2,8 +2,14 @@
 
 import { Dispatch, SetStateAction, useState } from "react";
 
-import { confirmWith, rejectWith, warningWith, cn } from "@a2zb/react";
-import { FocusDropdown, InitialsBadge } from "@/components/molecules";
+import {
+  confirmWith,
+  rejectWith,
+  warningWith,
+  cn,
+  FocusDropdown,
+} from "@a2zb/react";
+import { InitialsBadge } from "@/components/molecules";
 import { AppModal } from "@/features/core/ui/AppModal";
 
 import { updateMaintenanceResponsible } from "@/features/core/server-actions";
@@ -152,9 +158,6 @@ export function ChangeResponsibleModal({
           popoverProps={{ open: openDropdown, onOpenChange: setOpenDropdown }}
           textInputProps={{
             htmlInputProps: {
-              // onFocus: () => {
-              //   setOpenDropdown(true);
-              // },
               autoFocus: true,
               id: "modal-focus-element",
             },

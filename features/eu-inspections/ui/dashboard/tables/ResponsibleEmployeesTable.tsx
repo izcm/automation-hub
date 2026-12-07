@@ -1,4 +1,4 @@
-import { Table, th } from "@/components/analytics/Table";
+import { Table, th } from "@a2zb/react";
 import { InitialsBadge } from "@/components/molecules";
 import { Users } from "@/components/icons";
 

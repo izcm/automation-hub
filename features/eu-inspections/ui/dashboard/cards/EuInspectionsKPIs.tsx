@@ -1,6 +1,13 @@
 import { ReactNode } from "react";
 
-import { cn, useFitToViewport } from "@a2zb/react";
+import {
+  cn,
+  KPI,
+  SmartKPIs,
+  useFitToViewport,
+  zeroSafeColor,
+  type KPIProps,
+} from "@a2zb/react";
 import { Inspection, Info } from "@/components/icons";
 import type { EuInspectionRow } from "../../../types";
 
@@ -13,8 +20,6 @@ import {
   STATUS_LABELS,
   type Status,
 } from "../../../logic/status";
-import { KPI, zeroSafeColor, type KPIProps } from "@/components/analytics/KPI";
-import { SmartKPIs } from "@/components/analytics/SmartKPIs";
 
 type Props = {
   rows: EuInspectionRow[];

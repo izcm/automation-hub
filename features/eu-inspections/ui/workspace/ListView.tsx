@@ -12,7 +12,14 @@ import {
 import { toast } from "sonner";
 import { useSearchParams } from "next/navigation";
 
-import { Spinner, cn, confirmWith, rejectWith, warningWith } from "@a2zb/react";
+import {
+  FilterBar,
+  Spinner,
+  cn,
+  confirmWith,
+  rejectWith,
+  warningWith,
+} from "@a2zb/react";
 
 import { useLanguage } from "@/lib/contexts/LanguageContext";
 
@@ -47,7 +54,6 @@ import {
 } from "../../server-actions/mutate";
 import { EU_INSPECTION_PREDICATE_BUILDERS } from "../../logic/filters";
 import { defaultDateRange } from "../../logic/date-range";
-import { FilterBar } from "@/components/filtering";
 import { buildFilterRegistry } from "./filter-registry";
 
 // lenient: 2 letters + 4-5 digits, space optional/anywhere — normalize strips

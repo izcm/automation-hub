@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
 
 import { CopyableId } from "@/components/molecules";
-import { Cancel, Confirm, Edit } from "@components/icons";
+import { Cancel, Edit } from "@components/icons";
 import { Spinner } from "@a2zb/react";
 
 function DisplayEntity({

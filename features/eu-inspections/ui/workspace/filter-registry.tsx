@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 
 import { capitalize } from "@a2zb/lib";
+import type { ResourceFilterRegistry } from "@a2zb/react";
 
 import { Employee, Assignment } from "@/types";
 import { InitialsBadge } from "@/components/molecules";
@@ -13,7 +14,6 @@ import {
   STATUS_OPTIONS,
   type Status,
 } from "../../logic/status";
-import { ResourceFilterRegistry } from "@/components/filtering";
 
 export function buildFilterRegistry(
   employees: Employee[],

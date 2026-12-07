@@ -3,7 +3,7 @@ import { PanelHeader } from "@/components/molecules";
 import {
   Legend,
   InteractiveBarChart,
-} from "@/components/analytics/InteractiveBarChart";
+} from "@a2zb/react/charts";
 
 import {
   STATUS_COLOR,

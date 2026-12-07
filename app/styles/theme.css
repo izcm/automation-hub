@@ -3,62 +3,11 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* "safe" (all clear — approved, nothing outstanding) is this app's own
-     name for @a2zb/styles's "pending" family-2 status — everything below
-     exists only because of that naming difference, or because it has no
-     equivalent upstream at all (gradient/-weak variants, panel/header
-     gradients). Anything @a2zb/styles' own @theme already covers under a
-     shared name (radius, advisory/caution/critical/neutral colors, their
-     gradients, ground/raised/elevated background-images, success/warning/
-     failure/neutral -weak) isn't repeated here. */
-  --color-safe: var(--safe);
-
-  --gradient-safe: linear-gradient(
-    160deg,
-    var(--safe) 0%,
-    color-mix(in oklab, var(--safe) 85%, black) 100%
-  );
-
-  /* weak = same direction, faded from the existing -weak tint (cut down
-     further — this is a background tint, not a badge) to transparent
-     instead of self-shaded black. @a2zb/styles has no gradient-weak
-     variants at all (only flat -weak colors), so all five stay local. */
-  --gradient-critical-weak: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--critical-weak) 40%, transparent) 0%,
-    transparent 100%
-  );
-  --gradient-caution-weak: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--caution-weak) 40%, transparent) 0%,
-    transparent 100%
-  );
-  --gradient-advisory-weak: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--advisory-weak) 40%, transparent) 0%,
-    transparent 100%
-  );
-  --gradient-safe-weak: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--safe-weak) 40%, transparent) 0%,
-    transparent 100%
-  );
-  --gradient-neutral-weak: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--neutral-weak) 40%, transparent) 0%,
-    transparent 100%
-  );
-
   /* dashboard panels + resource header glow — this app's own, no upstream equivalent */
   --background-image-panel-gradient: var(--panel-gradient);
   --background-image-resource-header-gradient: var(--resource-header-gradient);
-  --background-image-gradient-safe: var(--gradient-safe);
-  --background-image-gradient-critical-weak: var(--gradient-critical-weak);
-  --background-image-gradient-caution-weak: var(--gradient-caution-weak);
-  --background-image-gradient-advisory-weak: var(--gradient-advisory-weak);
-  --background-image-gradient-safe-weak: var(--gradient-safe-weak);
-  --background-image-gradient-neutral-weak: var(--gradient-neutral-weak);
 
+  /* @a2zb/styles has the "safe" color but no -weak tint for it; used by .badge--safe */
   --safe-weak: color-mix(
     in oklab,
     var(--safe) var(--weak-opacity),
@@ -80,9 +29,10 @@
 }
 
 /* ---------------------------------------------------------------------------
- * Custom themes. Variable names must match exactly — the @theme mapping in
+ * Custom themes. Variable names must match exactly — the theme mapping in
  * node_modules/@a2zb/styles/theme.css references them literally.
- * ------------------------------------------------------------------------- */
+ * ------------------------------------------------------------------------- 
+ */
 
 /* light — white + black / grey, no blue */
 :root[data-theme="light"] {
