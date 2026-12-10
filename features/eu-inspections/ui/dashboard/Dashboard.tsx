@@ -4,7 +4,7 @@ import { DateRangePicker, cn } from "@a2zb/react";
 
 
 import { Calendar, ClearFilters, GoTo } from "@/components/icons";
-import { ResourceHeader } from "@/components/workspace/resource-management";
+import { DashboardHeader } from "@/components/dashboard";
 
 import { applyFilters, type Filter } from "@a2zb/features/filtering";
 
@@ -220,7 +220,7 @@ export function EuInspectionDashboard({
   return (
     <section className="flex flex-col gap-3 max-w-[1440px] mx-auto p-2 lg:p-4">
       {/*HEADER*/}
-      <ResourceHeader
+      <DashboardHeader
         title="EU Inspections"
         desc="Keep your fleet compliant. See what's due and where to take action."
         tabs={["Overview"]}

@@ -7,7 +7,7 @@ type Props = {
   tabs: string[];
 };
 
-export function ResourceHeader({ title, desc, tabs }: Props) {
+export function DashboardHeader({ title, desc, tabs }: Props) {
   // tmp: we know only first one is enabled in the demo
   const isTabDisabled = (tab: string) => tab !== tabs[0];
 

@@ -14,6 +14,7 @@ import { useSearchParams } from "next/navigation";
 
 import {
   FilterBar,
+  ResourceListView,
   Spinner,
   cn,
   confirmWith,
@@ -26,7 +27,6 @@ import { useLanguage } from "@/lib/contexts/LanguageContext";
 import { Employee, Assignment } from "@/types";
 
 import { Back, Dashboard, Notify, User } from "@components/icons";
-import { ResourceListView } from "@/components/workspace/resource-management";
 
 import {
   getListViewLabels,

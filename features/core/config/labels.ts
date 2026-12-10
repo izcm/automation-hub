@@ -1,4 +1,4 @@
-import type { ResourceListLabels } from "@/components/workspace/resource-management/ResourceListView";
+import type { ResourceListLabels } from "@a2zb/react";
 
 export type Language = "en" | "no";
 

@@ -164,11 +164,9 @@ export const euInspectionActions = makeEuInspectionActions({
 
 Shared UI in `components/`, built on `@a2zb/react` and `@a2zb/styles`. Feature-specific UI lives in `features/<x>/ui`.
 
-| Folder                 | Description                                                      |
-| ---------------------- | ---------------------------------------------------------------- |
-| `components/atoms`     | smallest building blocks                                         |
-| `components/molecules` | badges, dropdowns, pagination, date stamps …                     |
-| `components/organisms` | batch select, editable rows, nav, login modal, toaster           |
-| `components/analytics` | KPIs, bar chart, table                                           |
-| `components/filtering` | filter bar + groups                                              |
-| `components/workspace` | list/side-panel layout and `ResourceListView` for resource pages |
+| Folder                 | Description                         |
+| ---------------------- | ----------------------------------- |
+| `components/atoms`     | smallest building blocks            |
+| `components/molecules` | badges, date stamps, panel header … |
+| `components/organisms` | nav, theme toggle, toaster          |
+| `components/dashboard` | dashboard page header               |

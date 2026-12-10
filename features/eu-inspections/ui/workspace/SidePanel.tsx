@@ -1,7 +1,8 @@
 import { Dispatch, SetStateAction, useState } from "react";
 
+import { EditableEntityRow } from "@a2zb/react";
+
 import { Notify } from "@components/icons";
-import { EditableEntityRow } from "@/components/organisms/EditableEntityRow";
 import { Eyebrow } from "@/components/atoms";
 import { InitialsBadge } from "@/components/molecules";
 

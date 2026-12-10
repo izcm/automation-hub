@@ -6,10 +6,10 @@ import type { EuInspectionRow } from "@/features/eu-inspections/server-actions/q
 import type { EuInspectionAttempt } from "@/types/eu-inspection-attempt";
 
 import { Calendar, CalendarX, Confirm, Cancel, Clock } from "@components/icons";
-import { Badge, CopyableId, IconBadge } from "@/components/molecules";
+import { Badge, IconBadge } from "@/components/molecules";
 import { Eyebrow } from "@/components/atoms";
 
-import { cn } from "@a2zb/react";
+import { cn, CopyableId } from "@a2zb/react";
 import { Vehicle } from "@/types/vehicle";
 import type { Assignment } from "@/types";
 import { getDaysUntil } from "@a2zb/lib";
