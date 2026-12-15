@@ -1,12 +1,16 @@
 import { useMemo } from "react";
 
+import { buildDimensionBreakdown, toggleRow } from "@a2zb/features/analytics";
+import {
+  applyFilters,
+  applyFiltersExcept,
+  getSelectedIds,
+  type Filter,
+} from "@a2zb/features/filtering";
 import { DateRangePicker, cn } from "@a2zb/react";
-
 
 import { Calendar, ClearFilters, GoTo } from "@/components/icons";
 import { DashboardHeader } from "@/components/dashboard";
-
-import { applyFilters, type Filter } from "@a2zb/features/filtering";
 
 import { EuInspectionRow } from "../../types";
 
@@ -14,7 +18,6 @@ import {
   aggregateByAssignment,
   aggregateByEmployee,
   aggregateByTimeBucket,
-  buildDimensionBreakdown,
   DASHBOARD_TABLE_LIMIT,
 } from "../../logic/dashboard-aggregates";
 import {
@@ -87,11 +90,6 @@ export function EuInspectionDashboard({
     "assignment",
     aggregateByAssignment,
     DASHBOARD_TABLE_LIMIT,
-    // "unassigned" counts as a real id here (unlike responsible below) —
-    // it's its own bucket in aggregateByAssignment and can fold into
-    // "Others", so a click on "Others" needs to filter it in too when it
-    // does.
-    (item) => [item.vehicle.assignmentId ?? "unassigned"],
   );
 
   const employeeBreakdown = buildDimensionBreakdown(
@@ -100,52 +98,23 @@ export function EuInspectionDashboard({
     "responsible",
     aggregateByEmployee,
     DASHBOARD_TABLE_LIMIT,
-    (item) =>
-      item.vehicle.maintenanceResponsibleId
-        ? [item.vehicle.maintenanceResponsibleId]
-        : [],
   );
 
   // time bucket and bar chart stuff
   const allTimeBucketEntries = aggregateByTimeBucket(items, dateRange.from);
   const filteredTimeBucketRows = aggregateByTimeBucket(
-    applyFilters(
-      items,
-      filters.filter((filter) => filter.id !== "timeBucket"),
-    ),
+    applyFiltersExcept(items, filters, "timeBucket"),
     dateRange.from,
   );
 
-  const selectedTimeBuckets = filters
-    .filter((filter) => filter.id === "timeBucket")
-    .flatMap((filter) => filter.predicates.map((p) => p.id));
+  const selectedTimeBuckets = getSelectedIds(filters, "timeBucket");
+  const selectedStatuses = getSelectedIds(filters, "status") as Status[];
 
-  const selectedStatuses = filters
-    .filter((filter) => filter.id === "status")
-    .flatMap((filter) => filter.predicates.map((p) => p.id)) as Status[];
-
-  const ALL_STATUSES = (Object.keys(STATUS_INFO) as Status[]).filter(
-    (status) => status !== "unexpectedCase",
-  );
+  const ALL_STATUSES = Object.keys(STATUS_INFO) as Status[];
 
   const today = new Date();
   const in3Months = new Date(today);
   in3Months.setDate(today.getDate() + 90);
-
-  // predicts whether THIS click would complete the set (every row now
-  // looking selected) — checking current state alone is one click too
-  // late, since the click that finishes the set still sees the
-  // pre-click breakdown. isAdding: is this click turning something on
-  // (vs. off)? Only an "on" click can ever complete the set.
-  function clickWouldSelectEverything(
-    breakdown: { allRows: { id: string }[]; tableSelectedIds: string[] },
-    isAdding: boolean,
-  ) {
-    return (
-      isAdding &&
-      breakdown.tableSelectedIds.length + 1 === breakdown.allRows.length
-    );
-  }
 
   // rendered twice below — grouped with Assignments below lg, with
   // Inspection records at lg+ — since an element can only have one DOM
@@ -157,34 +126,18 @@ export function EuInspectionDashboard({
       filteredRows={employeeBreakdown.filteredRows}
       selectedIds={employeeBreakdown.tableSelectedIds}
       othersPartiallySelected={
-        employeeBreakdown.someOtherSelected &&
-        !employeeBreakdown.allOtherSelected
+        employeeBreakdown.otherSelectedCount > 0 &&
+        employeeBreakdown.otherSelectedCount < employeeBreakdown.otherIds.length
       }
       othersSelectedCount={employeeBreakdown.otherSelectedCount}
-      onRowClick={(id) => {
-        const isAdding =
-          id === "others"
-            ? !employeeBreakdown.someOtherSelected
-            : !employeeBreakdown.selectedIds.includes(id);
-
-        if (clickWouldSelectEverything(employeeBreakdown, isAdding)) {
-          removeFilter("responsible");
-          return;
-        }
-        if (id === "others") {
-          toggleOthers(
-            "responsible",
-            employeeBreakdown.otherIds,
-            EU_INSPECTION_PREDICATE_BUILDERS.responsible!,
-          );
-          return;
-        }
-        toggleFilterPredicate(
-          "responsible",
-          id,
-          EU_INSPECTION_PREDICATE_BUILDERS.responsible!(id),
-        );
-      }}
+      onRowClick={(id) =>
+        toggleRow(id, {
+          filterId: "responsible",
+          breakdown: employeeBreakdown,
+          buildPredicate: EU_INSPECTION_PREDICATE_BUILDERS.responsible!,
+          actions: { toggleFilterPredicate, toggleOthers, removeFilter },
+        })
+      }
     />
   );
 
@@ -319,35 +272,19 @@ export function EuInspectionDashboard({
             filteredRows={assignmentBreakdown.filteredRows}
             selectedIds={assignmentBreakdown.tableSelectedIds}
             othersPartiallySelected={
-              assignmentBreakdown.someOtherSelected &&
-              !assignmentBreakdown.allOtherSelected
+              assignmentBreakdown.otherSelectedCount > 0 &&
+              assignmentBreakdown.otherSelectedCount < assignmentBreakdown.otherIds.length
             }
             othersSelectedCount={assignmentBreakdown.otherSelectedCount}
             relevantColumns={selectedStatuses}
-            onRowClick={(id) => {
-              const isAdding =
-                id === "others"
-                  ? !assignmentBreakdown.someOtherSelected
-                  : !assignmentBreakdown.selectedIds.includes(id);
-
-              if (clickWouldSelectEverything(assignmentBreakdown, isAdding)) {
-                removeFilter("assignment");
-                return;
-              }
-              if (id === "others") {
-                toggleOthers(
-                  "assignment",
-                  assignmentBreakdown.otherIds,
-                  EU_INSPECTION_PREDICATE_BUILDERS.assignment!,
-                );
-                return;
-              }
-              toggleFilterPredicate(
-                "assignment",
-                id,
-                EU_INSPECTION_PREDICATE_BUILDERS.assignment!(id),
-              );
-            }}
+            onRowClick={(id) =>
+              toggleRow(id, {
+                filterId: "assignment",
+                breakdown: assignmentBreakdown,
+                buildPredicate: EU_INSPECTION_PREDICATE_BUILDERS.assignment!,
+                actions: { toggleFilterPredicate, toggleOthers, removeFilter },
+              })
+            }
           />
         </section>
       </div>

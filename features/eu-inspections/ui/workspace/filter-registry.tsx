@@ -27,7 +27,7 @@ export function buildFilterRegistry(
       options: STATUS_OPTIONS.map((option) => ({
         id: option.status,
         label: option.label,
-      })).filter((option) => option.id !== "unexpectedCase"),
+      })),
       renderLabel: (predicateId: string) => (
         <div className="flex items-baseline gap-2">
           <div

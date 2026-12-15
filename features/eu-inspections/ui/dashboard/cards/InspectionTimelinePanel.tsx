@@ -1,9 +1,10 @@
-import { formatTimeBucket } from "@/lib/time-bucket";
-import { PanelHeader } from "@/components/molecules";
 import {
   Legend,
   InteractiveBarChart,
 } from "@a2zb/react/charts";
+
+import { formatTimeBucket } from "@/lib/time-bucket";
+import { PanelHeader } from "@/components/molecules";
 
 import {
   STATUS_COLOR,
@@ -32,14 +33,12 @@ export function InspectionTimelinePanel({
   onCategoryClick,
   onLegendClick,
 }: Props) {
-  const series = (Object.keys(STATUS_INFO) as Status[])
-    .filter((status) => status !== "unexpectedCase")
-    .map((key) => ({
-      key,
-      label: STATUS_LABELS[key],
-      color: STATUS_COLOR[key],
-      sort: STATUS_INFO[key].sort,
-    }));
+  const series = (Object.keys(STATUS_INFO) as Status[]).map((key) => ({
+    key,
+    label: STATUS_LABELS[key],
+    color: STATUS_COLOR[key],
+    sort: STATUS_INFO[key].sort,
+  }));
 
   return (
     <>

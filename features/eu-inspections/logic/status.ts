@@ -2,7 +2,6 @@ import {
   CircleAlert,
   CircleCheck,
   Clock,
-  Info,
   TriangleAlert,
   type LucideIcon,
 } from "@/components/icons";
@@ -13,8 +12,7 @@ export type Status =
   | "approved"
   | "rejected"
   | "firstAttempt"
-  | "unresolved"
-  | "unexpectedCase";
+  | "unresolved";
 
 // two families, not one ranked scale:
 // - advisory/caution/critical: is this a problem, and how urgently does it
@@ -55,12 +53,6 @@ export const STATUS_INFO: Record<
     color: "caution",
     sort: 3,
     icon: TriangleAlert,
-  },
-  unexpectedCase: {
-    label: "Unexpected case",
-    color: "neutral",
-    sort: 4,
-    icon: Info,
   },
 } as const;
 
@@ -114,14 +106,7 @@ export function getInspectionStatus(inspection: EuInspectionRow): Status {
     return "rejected";
   }
 
-  if (latest.status === "upcoming" && !previous) {
-    return "firstAttempt";
-  }
-
-  if (latest.status === "upcoming" && previous?.status === "approved") {
-    return "unexpectedCase";
-  }
-
+  // booked, and not after a rejection
   return "firstAttempt";
 }
 

@@ -3,9 +3,10 @@ import {
   type PredicateBuilders,
 } from "@a2zb/features/filtering";
 
+import { isInTimeBucket } from "@/lib/time-bucket";
+
 import { EuInspectionRow } from "../types";
 import { getInspectionStatus } from "./status";
-import { isInTimeBucket } from "@/lib/time-bucket";
 
 // the only key this feature currently recognizes. Add a new entry here
 // (e.g. "employee") to support another drill-down filter — buildFilters

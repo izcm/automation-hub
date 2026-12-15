@@ -1,13 +1,10 @@
 import { describe, it, expect } from "vitest";
 
-import type { EuInspectionRow } from "../../types";
+import { buildDimensionBreakdown } from "@a2zb/features/analytics";
 import type { Filter } from "@a2zb/features/filtering";
 
-import {
-  aggregateByAssignment,
-  aggregateByEmployee,
-  buildDimensionBreakdown,
-} from "../dashboard-aggregates";
+import type { EuInspectionRow } from "../../types";
+import { aggregateByAssignment, aggregateByEmployee } from "../dashboard-aggregates";
 import { getInspectionStatus } from "../status";
 
 let seq = 0;
@@ -77,10 +74,6 @@ describe("buildDimensionBreakdown — Others row under a filter", () => {
       "responsible",
       aggregateByEmployee,
       4,
-      (item) =>
-        item.vehicle.maintenanceResponsibleId
-          ? [item.vehicle.maintenanceResponsibleId]
-          : [],
     );
 
     expect(breakdown.allRows.map((r) => r.id)).toEqual([
@@ -90,6 +83,7 @@ describe("buildDimensionBreakdown — Others row under a filter", () => {
       "D",
       "others",
     ]);
+    expect(breakdown.otherIds).toEqual(["E", "F"]);
 
     const others = breakdown.filteredRows.find((r) => r.id === "others");
     expect(others).toMatchObject({ due: 1, firstAttempt: 1 });
@@ -104,8 +98,9 @@ describe("buildDimensionBreakdown — Others row under a filter", () => {
       "assignment",
       aggregateByAssignment,
       4,
-      (item) => [item.vehicle.assignmentId ?? "unassigned"],
     );
+
+    expect(breakdown.otherIds).toEqual(["E", "F"]);
 
     const others = breakdown.filteredRows.find((r) => r.id === "others");
     expect(others).toMatchObject({ total: 1, firstAttempt: 1 });
@@ -114,7 +109,7 @@ describe("buildDimensionBreakdown — Others row under a filter", () => {
 
   it("still unfolds a single leftover when ranking without topIds", () => {
     const rows = fleet().filter((r) => r.vehicle.employee?.id !== "F");
-    const ids = aggregateByEmployee(rows, 4).map((r) => r.id);
+    const ids = aggregateByEmployee(rows, 4).rows.map((r) => r.id);
 
     // E is the only one past the cutoff → shown by name, not "Others (1)"
     expect(ids).toContain("E");
