@@ -1,25 +1,20 @@
 import { useId } from "react";
 
-import { PanelHeader } from "@/components/molecules";
+import type { DimensionBreakdown } from "@a2zb/features/dashboard";
+import { PanelHeader } from "@a2zb/react";
+
+import type { InspectionCountRow } from "../../../logic/dashboard-aggregates";
+
 import { AssignmentsTable } from "../tables/AssignmentsTable";
-import type { AssignmentInspectionRow } from "../../../logic/dashboard-aggregates";
 
 type Props = {
-  rows: AssignmentInspectionRow[];
-  filteredRows: AssignmentInspectionRow[];
-  selectedIds: string[];
-  othersPartiallySelected: boolean;
-  othersSelectedCount: number;
+  breakdown: DimensionBreakdown<InspectionCountRow>;
   relevantColumns: string[];
   onRowClick: (id: string) => void;
 };
 
 export function AssignmentsPanel({
-  rows,
-  filteredRows,
-  selectedIds,
-  othersPartiallySelected,
-  othersSelectedCount,
+  breakdown,
   relevantColumns,
   onRowClick,
 }: Props) {
@@ -35,11 +30,7 @@ export function AssignmentsPanel({
 
       <AssignmentsTable
         aria-labelledby={headingId}
-        rows={rows}
-        filteredRows={filteredRows}
-        selectedIds={selectedIds}
-        othersPartiallySelected={othersPartiallySelected}
-        othersSelectedCount={othersSelectedCount}
+        breakdown={breakdown}
         relevantColumns={relevantColumns}
         onRowClick={onRowClick}
       />

@@ -56,6 +56,8 @@ export const STATUS_INFO: Record<
   },
 } as const;
 
+export const STATUSES = Object.keys(STATUS_INFO) as Status[];
+
 // thin derived views over STATUS_INFO, for callers that only need one part
 // (most existing call sites want just the label, color, or sort order).
 export const STATUS_LABELS: Record<Status, string> = Object.fromEntries(

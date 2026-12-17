@@ -1,14 +1,13 @@
 import { ReactNode } from "react";
 
 import {
-  cn,
+  InfoTooltip,
   KPI,
   SmartKPIs,
-  useFitToViewport,
   zeroSafeColor,
   type KPIProps,
 } from "@a2zb/react";
-import { Inspection, Info } from "@/components/icons";
+import { Inspection } from "@/components/icons";
 import type { EuInspectionRow } from "../../../types";
 
 import { countFieldValues } from "@a2zb/lib";
@@ -26,9 +25,8 @@ type Props = {
   selectedStatuses: string[];
 };
 
-// title + an info icon that reveals `info` on hover or press (tap focuses
-// the button, which is enough — no open state needed). descr on the KPI
-// itself still always shows; this is additional, opt-in detail.
+// title + an info icon that reveals `info` on hover or press. descr on the
+// KPI itself still always shows; this is additional, opt-in detail.
 function KPITitle({
   children,
   info,
@@ -36,45 +34,10 @@ function KPITitle({
   children: ReactNode;
   info: ReactNode;
 }) {
-  // measured on hover / focus, right before it shows — invisible still has
-  // layout, so the tooltip's size is real at that point.
-  const { anchorRef, contentRef, placement, shiftX, fit } = useFitToViewport<
-    HTMLSpanElement,
-    HTMLSpanElement
-  >();
-
   return (
     <span className="inline-flex items-center gap-2">
       {children}
-      <span
-        ref={anchorRef}
-        className="group relative inline-flex"
-        onPointerEnter={fit}
-        onFocus={fit}
-      >
-        <button
-          type="button"
-          className="text-subtle outline-none hover:text-fg focus:text-fg"
-          aria-label="More info"
-        >
-          <Info size={14} />
-        </button>
-        <span
-          ref={contentRef}
-          role="tooltip"
-          style={{ marginLeft: shiftX }}
-          className={cn(
-            `pointer-events-none absolute left-0 z-10 w-56
-            invisible rounded border border-faint bg-raised p-2 text-xs
-            font-normal text-fg opacity-0 shadow-lg transition-opacity
-            group-hover:visible group-hover:opacity-100
-            group-focus-within:visible group-focus-within:opacity-100`,
-            placement === "top" ? "bottom-full mb-1" : "top-full mt-1",
-          )}
-        >
-          {info}
-        </span>
-      </span>
+      <InfoTooltip label="More info">{info}</InfoTooltip>
     </span>
   );
 }

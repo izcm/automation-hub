@@ -1,4 +1,4 @@
-import { PanelHeader } from "@/components/molecules";
+import { PanelHeader } from "@a2zb/react";
 
 // static preview rows — real data/config lands once background workers ship
 const WORKERS = [

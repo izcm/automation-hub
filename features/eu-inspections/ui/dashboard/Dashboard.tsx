@@ -1,13 +1,17 @@
 import { useMemo } from "react";
 
-import { buildDimensionBreakdown, toggleRow } from "@a2zb/features/analytics";
+import {
+  buildDimensionBreakdown,
+  toggleRow,
+  toggleValue,
+} from "@a2zb/features/dashboard";
 import {
   applyFilters,
   applyFiltersExcept,
   getSelectedIds,
   type Filter,
 } from "@a2zb/features/filtering";
-import { DateRangePicker, cn } from "@a2zb/react";
+import { DateRangePicker, Panel } from "@a2zb/react";
 
 import { Calendar, ClearFilters, GoTo } from "@/components/icons";
 import { DashboardHeader } from "@/components/dashboard";
@@ -20,11 +24,7 @@ import {
   aggregateByTimeBucket,
   DASHBOARD_TABLE_LIMIT,
 } from "../../logic/dashboard-aggregates";
-import {
-  getInspectionStatus,
-  STATUS_INFO,
-  type Status,
-} from "../../logic/status";
+import { STATUSES, type Status } from "../../logic/status";
 import { EU_INSPECTION_PREDICATE_BUILDERS } from "../../logic/filters";
 import {
   defaultDateRange,
@@ -40,9 +40,6 @@ import {
   InspectionTimelinePanel,
   ResponsibleEmployeesPanel,
 } from "./cards";
-
-const panel =
-  "flex flex-col gap-1 border border-extra-faint rounded bg-raised p-2";
 
 type Props = {
   items: EuInspectionRow[];
@@ -110,8 +107,6 @@ export function EuInspectionDashboard({
   const selectedTimeBuckets = getSelectedIds(filters, "timeBucket");
   const selectedStatuses = getSelectedIds(filters, "status") as Status[];
 
-  const ALL_STATUSES = Object.keys(STATUS_INFO) as Status[];
-
   const today = new Date();
   const in3Months = new Date(today);
   in3Months.setDate(today.getDate() + 90);
@@ -122,14 +117,7 @@ export function EuInspectionDashboard({
   // itself stays identical, only the wrapping div's visibility differs.
   const responsibleEmployeesContent = (
     <ResponsibleEmployeesPanel
-      rows={employeeBreakdown.allRows}
-      filteredRows={employeeBreakdown.filteredRows}
-      selectedIds={employeeBreakdown.tableSelectedIds}
-      othersPartiallySelected={
-        employeeBreakdown.otherSelectedCount > 0 &&
-        employeeBreakdown.otherSelectedCount < employeeBreakdown.otherIds.length
-      }
-      othersSelectedCount={employeeBreakdown.otherSelectedCount}
+      breakdown={employeeBreakdown}
       onRowClick={(id) =>
         toggleRow(id, {
           filterId: "responsible",
@@ -179,8 +167,8 @@ export function EuInspectionDashboard({
         tabs={["Overview"]}
       />
 
-      <section
-        className={cn(`${panel} gap-3`)}
+      <Panel
+        className="gap-3"
         aria-labelledby="inspections-overview-heading"
         data-testid="overview-card"
       >
@@ -230,52 +218,42 @@ export function EuInspectionDashboard({
           rows={filteredItems}
           selectedStatuses={selectedStatuses}
         />
-      </section>
+      </Panel>
 
       {/* FILTER APPLIERS */}
       <div className="grid grid-cols-1 min-[1152]:grid-cols-[minmax(0,3fr)_minmax(560px,2fr)] gap-3">
         {/* BARCHART */}
-        <section className={`${panel} h-96`} data-testid="timeline-card">
+        <Panel className="h-96" data-testid="timeline-card">
           <InspectionTimelinePanel
             rows={allTimeBucketEntries}
             filteredRows={filteredTimeBucketRows}
             selectedStatuses={selectedStatuses}
             selectedTimeBuckets={selectedTimeBuckets}
             onCategoryClick={(bucket) =>
-              toggleFilterPredicate(
-                "timeBucket",
-                bucket,
-                EU_INSPECTION_PREDICATE_BUILDERS.timeBucket!(bucket),
-              )
+              toggleValue(bucket, {
+                filterId: "timeBucket",
+                allIds: allTimeBucketEntries.map((row) => row.id),
+                selectedIds: selectedTimeBuckets,
+                buildPredicate: EU_INSPECTION_PREDICATE_BUILDERS.timeBucket!,
+                actions: { toggleFilterPredicate, removeFilter },
+              })
             }
-            onLegendClick={(status) => {
-              const isAdding = !selectedStatuses.includes(status as Status);
-              if (
-                isAdding &&
-                selectedStatuses.length + 1 === ALL_STATUSES.length
-              ) {
-                removeFilter("status");
-                return;
-              }
-              toggleFilterPredicate("status", status, (inspection) => {
-                const id = getInspectionStatus(inspection);
-                return id === status;
-              });
-            }}
+            onLegendClick={(status) =>
+              toggleValue(status, {
+                filterId: "status",
+                allIds: STATUSES,
+                selectedIds: selectedStatuses,
+                buildPredicate: EU_INSPECTION_PREDICATE_BUILDERS.status!,
+                actions: { toggleFilterPredicate, removeFilter },
+              })
+            }
           />
-        </section>
+        </Panel>
 
         {/* ASSIGNMENTS */}
-        <section className={panel} data-testid="assignments-card">
+        <Panel data-testid="assignments-card">
           <AssignmentsPanel
-            rows={assignmentBreakdown.allRows}
-            filteredRows={assignmentBreakdown.filteredRows}
-            selectedIds={assignmentBreakdown.tableSelectedIds}
-            othersPartiallySelected={
-              assignmentBreakdown.otherSelectedCount > 0 &&
-              assignmentBreakdown.otherSelectedCount < assignmentBreakdown.otherIds.length
-            }
-            othersSelectedCount={assignmentBreakdown.otherSelectedCount}
+            breakdown={assignmentBreakdown}
             relevantColumns={selectedStatuses}
             onRowClick={(id) =>
               toggleRow(id, {
@@ -286,7 +264,7 @@ export function EuInspectionDashboard({
               })
             }
           />
-        </section>
+        </Panel>
       </div>
 
       <div
@@ -296,36 +274,29 @@ export function EuInspectionDashboard({
         "
       >
         {/* RESPONSIBLE EMPLOYEES — desktop: grouped with Inspection records at lg+ */}
-        <section
-          className={cn(
-            panel,
-            "col-span-3 md:col-span-1 lg:order-1 lg:max-w-[400px] order-2 ",
-          )}
+        <Panel
+          className="col-span-3 md:col-span-1 lg:order-1 lg:max-w-[400px] order-2"
           data-testid="responsible-employees-card"
         >
           {responsibleEmployeesContent}
-        </section>
+        </Panel>
 
         {/* EU INSPECTION ROWS */}
-        <section
-          className={cn(
-            `${panel} min-h-92 col-span-3 lg:col-span-1 lg:order-2`,
-          )}
+        <Panel
+          className="min-h-92 col-span-3 lg:col-span-1 lg:order-2"
           data-testid="inspection-records-card"
         >
           <InspectionRecordsPanel
             items={filteredItems}
             onViewList={onViewList}
           />
-        </section>
-        <section
-          className={cn(
-            `${panel} col-span-3 md:col-span-2 order-3 lg:col-span-2`,
-          )}
+        </Panel>
+        <Panel
+          className="col-span-3 md:col-span-2 order-3 lg:col-span-2"
           data-testid="background-workers-card"
         >
           <BackgroundWorkersCard />
-        </section>
+        </Panel>
       </div>
     </section>
   );

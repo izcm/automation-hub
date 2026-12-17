@@ -1,13 +1,15 @@
-import { aggregateBy, foldIntoOthers } from "@a2zb/lib";
+import { countByGroup, foldIntoOthers, type CountRow } from "@a2zb/lib";
 
 import { getTimeBucket, getTimeBuckets } from "@/lib/time-bucket";
 
 import type { EuInspectionRow } from "../types";
-import type { EmployeeInspectionRow } from "../ui/dashboard/tables/ResponsibleEmployeesTable";
-import { getInspectionStatus } from "./status";
+import { getInspectionStatus, STATUSES, type Status } from "./status";
 
 // max rows per dashboard table, the rest go into "Others"
 export const DASHBOARD_TABLE_LIMIT = 4;
+
+// one table row: its total, and how many inspections have each status
+export type InspectionCountRow = CountRow<{ id: string; name: string }, Status>;
 
 // one row per responsible employee, inspections without one are skipped
 export function aggregateByEmployee(
@@ -15,50 +17,27 @@ export function aggregateByEmployee(
   limit: number,
   // always keep these as the top rows, so they stay the same when filtering
   topIds?: string[],
-): { rows: EmployeeInspectionRow[]; otherIds: string[] } {
-  const perEmployee = aggregateBy(
+): { rows: InspectionCountRow[]; otherIds: string[] } {
+  const perEmployee = countByGroup(
     rows.filter((item) => item.vehicle.employee),
     {
-      getKey: (item) => item.vehicle.employee!.id,
-
-      create: (item) => ({
-        id: item.vehicle.employee!.id,
-        name: item.vehicle.employee!.name,
-        due: 0,
-        approved: 0,
-        rejected: 0,
-        firstAttempt: 0,
-        unresolved: 0,
+      getGroup: ({ vehicle }) => ({
+        id: vehicle.employee!.id,
+        name: vehicle.employee!.name,
       }),
-
-      aggregate: (entry, item) => {
-        entry.due++;
-        entry[getInspectionStatus(item)]++;
-      },
+      getValue: getInspectionStatus,
+      values: STATUSES,
     },
   );
 
   return foldIntoOthers(perEmployee, {
     limit,
     topIds,
-    rankBy: "due",
-    fieldsToSum: ["due", "approved", "rejected", "unresolved", "firstAttempt"],
+    rankBy: "total",
+    fieldsToSum: ["total", ...STATUSES],
     othersFields: (count) => ({ name: `Others (${count})` }),
   });
 }
-
-export type AssignmentInspectionRow = {
-  id: string;
-  name: string;
-  total: number;
-  approved: number;
-  rejected: number;
-  unresolved: number;
-  firstAttempt: number;
-};
-
-// id of the row for vehicles with no assignment
-const UNASSIGNED_ID = "unassigned";
 
 // one row per assignment, vehicles without one go into "Unassigned"
 export function aggregateByAssignment(
@@ -66,63 +45,31 @@ export function aggregateByAssignment(
   limit: number,
   // see aggregateByEmployee
   topIds?: string[],
-): { rows: AssignmentInspectionRow[]; otherIds: string[] } {
-  const perAssignment = aggregateBy(rows, {
-    getKey: (item) => item.vehicle.assignmentId ?? UNASSIGNED_ID,
-
-    create: (item) => ({
-      id: item.vehicle.assignmentId ?? UNASSIGNED_ID,
-      name: item.vehicle.assignment?.name ?? "Unassigned",
-      total: 0,
-      approved: 0,
-      rejected: 0,
-      firstAttempt: 0,
-      unresolved: 0,
+): { rows: InspectionCountRow[]; otherIds: string[] } {
+  const perAssignment = countByGroup(rows, {
+    getGroup: ({ vehicle }) => ({
+      id: vehicle.assignmentId ?? "unassigned",
+      name: vehicle.assignment?.name ?? "Unassigned",
     }),
-
-    aggregate: (entry, item) => {
-      entry.total++;
-      entry[getInspectionStatus(item)]++;
-    },
+    getValue: getInspectionStatus,
+    values: STATUSES,
   });
 
   return foldIntoOthers(perAssignment, {
     limit,
     topIds,
     rankBy: "total",
-    fieldsToSum: [
-      "total",
-      "approved",
-      "rejected",
-      "firstAttempt",
-      "unresolved",
-    ],
+    fieldsToSum: ["total", ...STATUSES],
     othersFields: (count) => ({ name: `Others (${count})` }),
   });
 }
 
+// one row per time bucket, also the empty ones, so the x-axis shows all of them
 export function aggregateByTimeBucket(rows: EuInspectionRow[], start: string) {
-  const emptyEntry = (timeBucket: string) => ({
-    timeBucket,
-    approved: 0,
-    rejected: 0,
-    firstAttempt: 0,
-    unresolved: 0,
+  return countByGroup(rows, {
+    getGroup: (row) => ({ id: getTimeBucket(row.dueDate, start) }),
+    getValue: getInspectionStatus,
+    values: STATUSES,
+    groups: getTimeBuckets(start).map((id) => ({ id })),
   });
-
-  const aggregated = aggregateBy(rows, {
-    getKey: (row) => getTimeBucket(row.dueDate, start),
-    create: (row) => emptyEntry(getTimeBucket(row.dueDate, start)),
-
-    aggregate: (entry, row) => {
-      entry[getInspectionStatus(row)]++;
-    },
-  });
-
-  // add the empty buckets too, so the x-axis shows all of them
-  return getTimeBuckets(start).map(
-    (timeBucket) =>
-      aggregated.find((entry) => entry.timeBucket === timeBucket) ??
-      emptyEntry(timeBucket),
-  );
 }

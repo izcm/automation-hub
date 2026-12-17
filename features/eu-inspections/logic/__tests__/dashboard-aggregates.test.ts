@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { buildDimensionBreakdown } from "@a2zb/features/analytics";
+import { buildDimensionBreakdown } from "@a2zb/features/dashboard";
 import type { Filter } from "@a2zb/features/filtering";
 
 import type { EuInspectionRow } from "../../types";
@@ -86,7 +86,7 @@ describe("buildDimensionBreakdown — Others row under a filter", () => {
     expect(breakdown.otherIds).toEqual(["E", "F"]);
 
     const others = breakdown.filteredRows.find((r) => r.id === "others");
-    expect(others).toMatchObject({ due: 1, firstAttempt: 1 });
+    expect(others).toMatchObject({ total: 1, firstAttempt: 1 });
     // and it must not leak out under its real id, which no table row renders
     expect(breakdown.filteredRows.find((r) => r.id === "E")).toBeUndefined();
   });

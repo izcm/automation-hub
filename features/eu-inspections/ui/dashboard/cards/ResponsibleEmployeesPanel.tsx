@@ -1,26 +1,19 @@
 import { useId } from "react";
 
-import { PanelHeader } from "@/components/molecules";
-import {
-  ResponsibleEmployeesTable,
-  type EmployeeInspectionRow,
-} from "../tables/ResponsibleEmployeesTable";
+import type { DimensionBreakdown } from "@a2zb/features/dashboard";
+import { PanelHeader } from "@a2zb/react";
+
+import type { InspectionCountRow } from "../../../logic/dashboard-aggregates";
+
+import { ResponsibleEmployeesTable } from "../tables/ResponsibleEmployeesTable";
 
 type Props = {
-  rows: EmployeeInspectionRow[];
-  filteredRows: EmployeeInspectionRow[];
-  selectedIds: string[];
-  othersPartiallySelected: boolean;
-  othersSelectedCount: number;
+  breakdown: DimensionBreakdown<InspectionCountRow>;
   onRowClick: (id: string) => void;
 };
 
 export function ResponsibleEmployeesPanel({
-  rows,
-  filteredRows,
-  selectedIds,
-  othersPartiallySelected,
-  othersSelectedCount,
+  breakdown,
   onRowClick,
 }: Props) {
   const headingId = useId();
@@ -35,11 +28,7 @@ export function ResponsibleEmployeesPanel({
 
       <ResponsibleEmployeesTable
         aria-labelledby={headingId}
-        rows={rows}
-        filteredRows={filteredRows}
-        selectedIds={selectedIds}
-        othersPartiallySelected={othersPartiallySelected}
-        othersSelectedCount={othersSelectedCount}
+        breakdown={breakdown}
         onRowClick={onRowClick}
       />
     </>

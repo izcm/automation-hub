@@ -1,41 +1,30 @@
-import { Table, th } from "@a2zb/react";
+import {
+  getTableRows,
+  type DimensionBreakdown,
+} from "@a2zb/features/dashboard";
+import { Table } from "@a2zb/react";
+
 import { InitialsBadge } from "@/components/molecules";
 import { Users } from "@/components/icons";
 
-export type EmployeeInspectionRow = {
-  id: string;
-  name: string;
-  due: number;
-  firstAttempt: number;
-  approved: number;
-  rejected: number;
-  unresolved: number;
-};
+import type { InspectionCountRow } from "../../../logic/dashboard-aggregates";
+
+import { othersLabel } from "./others-label";
 
 type Props = {
-  rows: EmployeeInspectionRow[];
-  filteredRows: EmployeeInspectionRow[];
-  selectedIds: string[];
-  // true when some but not all of the ids folded into "Others" are
-  // selected — the row still shows as selected either way (it's in
-  // selectedIds), this only decides whether its label calls that out.
-  othersPartiallySelected?: boolean;
-  othersSelectedCount?: number;
+  breakdown: DimensionBreakdown<InspectionCountRow>;
   onRowClick?: (id: string) => void;
   "aria-labelledby"?: string;
 };
 
 export function ResponsibleEmployeesTable({
-  rows,
-  filteredRows,
-  selectedIds,
-  othersPartiallySelected,
-  othersSelectedCount,
+  breakdown,
   onRowClick,
   "aria-labelledby": ariaLabelledBy,
 }: Props) {
-  const displayRows = rows.map((row) => ({
-    id: row.id,
+  // add an icon or the employee's initials in front of the name
+  const rows = getTableRows(breakdown, { othersLabel }).map((row) => ({
+    ...row,
     label: (
       <div className="flex items-center gap-4">
         {row.id === "others" ? (
@@ -47,43 +36,40 @@ export function ResponsibleEmployeesTable({
             <Users size={14} className="text-accent-strong" />
           </div>
         ) : (
-          <InitialsBadge size="sm" label={row.name} />
+          <InitialsBadge size="sm" label={row.label} />
         )}
-        {row.id === "others" && othersPartiallySelected
-          ? `${row.name} — ${othersSelectedCount} selected`
-          : row.name}
+        {row.label}
       </div>
     ),
-    stats: filteredRows.find((filtered) => filtered.id === row.id),
   }));
 
   return (
     <Table
       aria-labelledby={ariaLabelledBy}
       headers={[
-        <th key="employee" className={`${th} w-2/3`}>
+        <th key="employee" className="w-2/3">
           Employee
         </th>,
-        <th key="due" className={th}>
+        <th key="total">
           Total
         </th>,
       ]}
-      rows={displayRows}
+      rows={rows}
       createEmpty={() => ({
-        due: 0,
+        total: 0,
         rejected: 0,
         approved: 0,
         unresolved: 0,
         firstAttempt: 0,
       })}
-      selectedIds={selectedIds}
+      selectedIds={breakdown.tableSelectedIds}
       getCells={(stats) => [
-        <span key="due" className="tabular-nums text-subtle">
-          {stats.due}
+        <span key="total" className="tabular-nums text-subtle">
+          {stats.total}
         </span>,
       ]}
       onRowClick={(row) => onRowClick?.(row.id)}
-      className={"w-full table-fixed [&_td]:px-2 [&_th]:px-2 [&_td]:truncate"}
+      className="data-table w-full table-fixed [&_td]:px-2 [&_th]:px-2 [&_td]:truncate"
     />
   );
 }

@@ -78,7 +78,6 @@
   --subtle: rgba(0, 0, 0, 0.7);
   --muted: rgba(0, 0, 0, 0.5);
   --faint: rgba(0, 0, 0, 0.25);
-  --extra-faint: rgba(0, 0, 0, 0.08);
 
   /* accent */
   --accent: #333333;
@@ -152,7 +151,6 @@
   --subtle: rgba(201, 215, 233, 0.86);
   --muted: rgba(171, 193, 220, 0.48);
   --faint: rgba(143, 173, 207, 0.2);
-  --extra-faint: rgba(143, 173, 207, 0.09);
 
   /* accent */
   --accent: #8bb9ee;
@@ -232,7 +230,6 @@
   --subtle: rgba(200, 214, 225, 0.66);
   --muted: rgba(174, 191, 204, 0.5);
   --faint: rgba(174, 191, 204, 0.19);
-  --extra-faint: rgba(174, 191, 204, 0.1);
 
   /* accent */
   --accent: #5b9dff;

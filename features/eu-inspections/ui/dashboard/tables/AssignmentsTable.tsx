@@ -1,63 +1,50 @@
 import { ReactNode } from "react";
 
-import { cn, Table, th } from "@a2zb/react";
-import type { AssignmentInspectionRow } from "../../../logic/dashboard-aggregates";
+import {
+  getTableRows,
+  type DimensionBreakdown,
+} from "@a2zb/features/dashboard";
+import { cn, Table } from "@a2zb/react";
+
+import type { InspectionCountRow } from "../../../logic/dashboard-aggregates";
+
+import { othersLabel } from "./others-label";
 
 type Props = {
-  rows: AssignmentInspectionRow[];
-  filteredRows: AssignmentInspectionRow[];
-  selectedIds: string[];
-  // true when some but not all of the ids folded into "Others" are
-  // selected — the row still shows as selected either way (it's in
-  // selectedIds), this only decides whether its label calls that out.
-  othersPartiallySelected?: boolean;
-  othersSelectedCount?: number;
+  breakdown: DimensionBreakdown<InspectionCountRow>;
   relevantColumns?: string[];
   onRowClick?: (id: string) => void;
   "aria-labelledby"?: string;
 };
 
 export function AssignmentsTable({
-  rows,
-  filteredRows,
-  selectedIds,
-  othersPartiallySelected,
-  othersSelectedCount,
+  breakdown,
   relevantColumns,
   onRowClick,
   "aria-labelledby": ariaLabelledBy,
 }: Props) {
-  const displayRows = rows.map((row) => ({
-    id: row.id,
-    label:
-      row.id === "others" && othersPartiallySelected
-        ? `${row.name} — ${othersSelectedCount} selected`
-        : row.name,
-    stats: filteredRows.find((filtered) => filtered.id === row.id),
-  }));
-
   return (
     <Table
       aria-labelledby={ariaLabelledBy}
       relevantColumns={relevantColumns}
       headers={[
-        <th key="assignment" className={`${th} w-1/3`}>
+        <th key="assignment" className="w-1/3">
           Assignment
         </th>,
-        <th key="total" className={`${th} truncate`}>
+        <th key="total" className="truncate">
           Total
         </th>,
-        <th key="firstAttempt" className={`${th} truncate`}>
+        <th key="firstAttempt" className="truncate">
           First attempt
         </th>,
-        <th key="rejected" className={`${th}`}>
+        <th key="rejected">
           Rejected
         </th>,
-        <th key="unresolved" className={`${th} truncate`}>
+        <th key="unresolved" className="truncate">
           Unresolved
         </th>,
       ]}
-      rows={displayRows}
+      rows={getTableRows(breakdown, { othersLabel })}
       createEmpty={() => ({
         total: 0,
         approved: 0,
@@ -65,7 +52,7 @@ export function AssignmentsTable({
         unresolved: 0,
         firstAttempt: 0,
       })}
-      selectedIds={selectedIds}
+      selectedIds={breakdown.tableSelectedIds}
       getCells={(stats, isRelevant) => {
         const cell = (keys: string | string[], content: ReactNode) =>
           isRelevant(keys) ? content : <span className="text-subtle">–</span>;
@@ -107,7 +94,7 @@ export function AssignmentsTable({
         ];
       }}
       onRowClick={(row) => onRowClick?.(row.id)}
-      className={"w-full table-fixed [&_td]:px-2 [&_th]:px-2 [&_td]:truncate"}
+      className="data-table w-full table-fixed [&_td]:px-2 [&_th]:px-2 [&_td]:truncate"
     />
   );
 }

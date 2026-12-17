@@ -41,21 +41,14 @@ function getNextInspectionAt(row: EuInspectionRow): string | null {
 export function EuInspectionsTable({ rows, remaining }: Props) {
   return (
     <>
-      <table
-        className="
-        w-full table-fixed [&_td]:px-2 [&_th]:px-2 [&_td]:truncate text-sm
-        text-sm [&_th]:h-12 [&_td]:h-12
-    "
-      >
+      <table className="data-table w-full table-fixed [&_td]:px-2 [&_th]:px-2 [&_td]:truncate">
         <thead>
-          <tr className="border-b border-extra-faint text-[13px] text-subtle">
-            <th className="font-normal text-start w-2/12">Vehicle</th>
-            <th className="font-normal text-start w-3/12">Status</th>
-            <th className="font-normal text-start w-2/12">Due date</th>
-            <th className="font-normal text-start w-2/12 truncate">
-              Next attempt at
-            </th>
-            <th className="font-normal text-start w-3/12">Responsible</th>
+          <tr>
+            <th className="w-2/12">Vehicle</th>
+            <th className="w-3/12">Status</th>
+            <th className="w-2/12">Due date</th>
+            <th className="w-2/12 truncate">Next attempt at</th>
+            <th className="w-3/12">Responsible</th>
           </tr>
         </thead>
         <tbody>
@@ -68,7 +61,6 @@ export function EuInspectionsTable({ rows, remaining }: Props) {
               <tr
                 key={row.id}
                 className={cn(
-                  "border-b border-extra-faint",
                   i === rows.length - 1 && !remaining && "border-none",
                 )}
               >

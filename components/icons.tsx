@@ -38,7 +38,6 @@ export {
   Calendar,
   CalendarX,
   Bell as Notification,
-  Info,
   Clock,
   Menu,
   LayoutDashboard as Dashboard,

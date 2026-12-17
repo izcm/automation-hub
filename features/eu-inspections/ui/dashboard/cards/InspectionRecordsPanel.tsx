@@ -1,5 +1,6 @@
+import { PanelHeader } from "@a2zb/react";
+
 import { GoTo } from "@/components/icons";
-import { PanelHeader } from "@/components/molecules";
 import { EuInspectionsTable } from "../tables/EuInspectionsTable";
 import type { EuInspectionRow } from "../../../types";
 

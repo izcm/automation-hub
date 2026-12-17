@@ -1,6 +1,5 @@
 import { ArrowList, ArrowRow, LiveBadge, cn } from "@a2zb/react";
 
-
 type Props = {
   title: string;
   desc: string;

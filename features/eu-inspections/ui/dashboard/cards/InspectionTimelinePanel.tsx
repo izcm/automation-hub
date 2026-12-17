@@ -1,10 +1,10 @@
+import { PanelHeader } from "@a2zb/react";
 import {
   Legend,
   InteractiveBarChart,
 } from "@a2zb/react/charts";
 
 import { formatTimeBucket } from "@/lib/time-bucket";
-import { PanelHeader } from "@/components/molecules";
 
 import {
   STATUS_COLOR,
@@ -50,7 +50,7 @@ export function InspectionTimelinePanel({
       <InteractiveBarChart
         rows={rows}
         filteredRows={filteredRows}
-        dataKey="timeBucket"
+        dataKey="id"
         formatCategory={formatTimeBucket}
         series={series}
         selectedSeriesKeys={selectedStatuses}
